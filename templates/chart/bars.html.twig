@@ -1,0 +1,48 @@
+{#
+    A bar chart (App\Chart\BarChart) as SVG that scales with its card: gridlines with the scale, one bar per entry,
+    stacked when there are several series; the current entry stands out. The colors come from css/demo.css, in the
+    theme's primary color. A table of the same figures follows for screen readers.
+
+    Parameters: chart, label (the chart's name for screen readers), format ('number' or 'money').
+#}
+{% set width = 640 %}
+{% set height = 240 %}
+{% set left = 48 %}
+{% set bottom = 28 %}
+{% set plot_height = height - bottom - 8 %}
+{% set slot = (width - left) / max(chart.bars|length, 1) %}
+<svg class="demo-chart" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ label }}">
+    <g class="demo-chart-grid">
+        {% for tick in chart.ticks %}
+            {% set y = 8 + plot_height - plot_height * chart.share(tick) %}
+            <line x1="{{ left }}" y1="{{ y }}" x2="{{ width }}" y2="{{ y }}"/>
+            <text x="{{ left - 8 }}" y="{{ y + 4 }}" text-anchor="end">{{ tick|app_number }}</text>
+        {% endfor %}
+    </g>
+    {% for bar in chart.bars %}
+        {% set x = left + slot * loop.index0 + slot * 0.2 %}
+        {% set base = 8 + plot_height %}
+        <g class="demo-chart-bar{% if bar.current %} demo-chart-bar-current{% endif %}">
+            <title>{{ bar.title }}</title>
+            {% for value in bar.values %}
+                {% set h = plot_height * chart.share(value) %}
+                {% set base = base - h %}
+                <rect class="demo-chart-series-{{ loop.index0 }}" x="{{ x }}" y="{{ base }}" width="{{ slot * 0.6 }}" height="{{ max(h, 0) }}" rx="3"/>
+            {% endfor %}
+            <text class="demo-chart-label" x="{{ x + slot * 0.3 }}" y="{{ height - 8 }}" text-anchor="middle">{{ bar.label }}</text>
+        </g>
+    {% endfor %}
+</svg>
+{% if chart.series|length > 1 %}
+    <div class="d-flex gap-3 small text-body-secondary mt-1">
+        {% for name in chart.series %}
+            <span><span class="demo-legend demo-chart-series-{{ loop.index0 }}" aria-hidden="true"></span> {{ name|trans }}</span>
+        {% endfor %}
+    </div>
+{% endif %}
+<table class="visually-hidden">
+    <caption>{{ label }}</caption>
+    {% for bar in chart.bars %}
+        <tr><th scope="row">{{ bar.title }}</th>{% for value in bar.values %}<td>{{ format == 'money' ? value|app_money : value|app_number }}</td>{% endfor %}</tr>
+    {% endfor %}
+</table>

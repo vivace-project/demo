@@ -1,0 +1,7 @@
+{% extends '@VivaceAdmin/CRUD/show_enum.html.twig' %}
+
+{% block field %}
+    {%- if value is not null -%}
+        <span class="badge text-bg-{{ value.color }}">{{ value|trans }}</span>
+    {%- endif -%}
+{% endblock %}

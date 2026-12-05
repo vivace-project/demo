@@ -1,0 +1,10 @@
+# German texts of the demo's own validation messages (the entities in src/Entity)
+A company needs a name.: Eine Firma braucht einen Namen.
+'A Swiss VAT number looks like "CHE-123.456.789 MWST".': 'Eine Schweizer MWST-Nummer sieht so aus: "CHE-123.456.789 MWST".'
+An order needs at least one item.: Eine Bestellung braucht mindestens eine Position.
+A shipped order needs the date of the shipment.: Eine versandte Bestellung braucht das Versanddatum.
+A shipped order cannot be cancelled.: Eine versandte Bestellung kann nicht storniert werden.
+'An SKU looks like "SKU-0907".': 'Eine Artikelnummer sieht so aus: "SKU-0907".'
+The due date cannot be before the date of the invoice.: Das Fälligkeitsdatum kann nicht vor dem Rechnungsdatum liegen.
+This order already has an invoice.: Diese Bestellung hat bereits eine Rechnung.
+'Use lowercase letters, digits, dots, dashes and underscores.': 'Kleinbuchstaben, Ziffern, Punkte, Bindestriche und Unterstriche verwenden.'

@@ -1,0 +1,7 @@
+{# The button "Mark as paid" next to the show and edit pages' actions (InvoiceAdmin::configureActionButtons()) #}
+<li>
+    <a class="vivace-action-element" href="{{ admin.generateObjectUrl('mark_paid', object) }}">
+        <i class="fas fa-check" aria-hidden="true"></i>
+        {{ 'Mark as paid'|trans }}
+    </a>
+</li>

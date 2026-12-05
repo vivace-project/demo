@@ -1,0 +1,109 @@
+{#
+    The sales report, a page of its own in the admin's layout (App\Controller\SalesReportController), behind the
+    feature flag "sales_report".
+#}
+{% extends get_global_template('layout') %}
+
+{% block title %}{{ 'Sales report'|trans }} <span class="badge text-bg-pending align-middle fs-6">{{ 'Beta'|trans }}</span>{% endblock %}
+
+{% block vivace_head_title %}{{ 'Sales report'|trans }} - {{ vivace_config.title }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ path('vivace_admin_dashboard') }}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">{{ 'Dashboard'|trans }}</span></a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ 'Sales report'|trans }}</li>
+{% endblock %}
+
+{% block actions %}
+    <li>
+        <a class="vivace-action-element" href="{{ path('sales_report_csv') }}">
+            <i class="fas fa-file-csv" aria-hidden="true"></i> {{ 'Download CSV'|trans }}
+        </a>
+    </li>
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {% for kpi in [
+            {value: revenue|app_money(0), text: 'Revenue, 12 months', color: 'shipped', icon: 'fas fa-money-bill-wave'},
+            {value: orders|app_number, text: 'Orders, 12 months', color: 'paid', icon: 'fas fa-receipt'},
+            {value: average|app_money(0), text: 'Average order', color: 'charcoal', icon: 'fas fa-scale-balanced'},
+        ] %}
+            <div class="col-12 col-md-4">
+                <div class="small-box text-bg-{{ kpi.color }}">
+                    <div class="inner">
+                        <h3>{{ kpi.value }}</h3>
+                        <p>{{ kpi.text|trans }}</p>
+                    </div>
+                    {{ (kpi.icon ~ ' small-box-icon')|parse_icon }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card card-outline card-primary mb-3">
+                <div class="card-header"><h3 class="card-title">{{ 'Revenue per month in CHF'|trans }}</h3></div>
+                <div class="card-body">
+                    {{ include('chart/bars.html.twig', {chart: chart, label: 'Revenue per month in CHF'|trans, format: 'money'}) }}
+                </div>
+                <div class="card-body p-0 table-responsive border-top">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>{{ 'Month'|trans }}</th>
+                                <th class="text-end">{{ 'Orders'|trans }}</th>
+                                <th class="text-end">{{ 'Business'|trans }}</th>
+                                <th class="text-end">{{ 'Private'|trans }}</th>
+                                <th class="text-end">{{ 'Total'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for month in months|reverse %}
+                                <tr>
+                                    <td>{{ month.month|format_date(pattern: 'MMMM y') }}</td>
+                                    <td class="text-end">{{ month.orders }}</td>
+                                    <td class="text-end">{{ month.business|app_money }}</td>
+                                    <td class="text-end">{{ month.private|app_money }}</td>
+                                    <td class="text-end fw-semibold">{{ month.total|app_money }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card card-outline card-primary mb-3">
+                <div class="card-header"><h3 class="card-title">{{ 'Top customers'|trans }}</h3></div>
+                <ol class="list-group list-group-flush list-group-numbered">
+                    {% for customer in customers %}
+                        <li class="list-group-item d-flex justify-content-between gap-2">
+                            <span class="me-auto text-truncate">
+                                {% if customer_admin.hasAccess('show') %}
+                                    <a href="{{ customer_admin.generateUrl('show', {id: customer.id}) }}">{{ customer.name }}</a>
+                                {% else %}
+                                    {{ customer.name }}
+                                {% endif %}
+                                <small class="d-block text-body-secondary">{{ '%count% orders'|trans({'%count%': customer.orders}) }}</small>
+                            </span>
+                            <span class="text-nowrap">{{ customer.revenue|app_money(0) }}</span>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+            <div class="card card-outline card-primary mb-3">
+                <div class="card-header"><h3 class="card-title">{{ 'Revenue by section'|trans }}</h3></div>
+                <ul class="list-group list-group-flush">
+                    {% set highest = max([1] | merge(sections|map(section => section.revenue))) %}
+                    {% for section in sections %}
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between"><span>{{ section.section|trans }}</span><span>{{ section.revenue|app_money(0) }}</span></div>
+                            <meter class="demo-meter" min="0" max="{{ highest }}" value="{{ section.revenue }}"></meter>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,236 @@
+# German texts of the demo. The keys are the English texts: the labels of the admins (App\Admin\SentenceCaseLabelStrategy
+# makes them from the field names), of the enums and of the templates.
+
+# menu, dashboard and layout (the menu groups by label and by id)
+sales: Verkauf
+catalog: Katalog
+system: System
+Sales: Verkauf
+Catalog: Katalog
+System: System
+Orders: Bestellungen
+Customers: Kunden
+Invoices: Rechnungen
+Products: Produkte
+Categories: Kategorien
+Users: Benutzer
+Reports: Auswertungen
+Overdue invoices: Überfällige Rechnungen
+Sales report: Verkaufsbericht
+Dashboard: Dashboard
+Language: Sprache
+Log in: Anmelden
+Log out: Abmelden
+Log in to the demo: Bei der Demo anmelden
+Username: Benutzername
+Password: Passwort
+'Demo users, all with the password:': 'Demo-Benutzer, alle mit dem Passwort:'
+Administrator: Administration
+Accounting: Buchhaltung
+Beta: Beta
+Beta features: Beta-Funktionen
+Top products on the dashboard: Topprodukte auf dem Dashboard
+Vivace demo: Vivace-Demo
+Vivace demo with fictive data: Vivace-Demo mit fiktiven Daten
+Open orders: Offene Bestellungen
+'Revenue in CHF, %days% days': 'Umsatz in CHF, %days% Tage'
+'New customers, 30 days': 'Neue Kunden, 30 Tage'
+Orders per week: Bestellungen pro Woche
+'%count% orders in %weeks% weeks': '%count% Bestellungen in %weeks% Wochen'
+Latest orders: Neueste Bestellungen
+'Top products, %days% days': 'Topprodukte, %days% Tage'
+No sales in this period.: Keine Verkäufe in diesem Zeitraum.
+
+# sales report
+'Revenue, 12 months': 'Umsatz, 12 Monate'
+'Orders, 12 months': 'Bestellungen, 12 Monate'
+Average order: Durchschnittliche Bestellung
+Revenue per month in CHF: Umsatz pro Monat in CHF
+Month: Monat
+Business: Firma
+Private: Privat
+Total: Total
+Top customers: Topkunden
+'%count% orders': '%count% Bestellungen'
+Revenue by section: Umsatz nach Bereich
+Download CSV: CSV herunterladen
+Tools: Werkzeuge
+Construction site: Baustelle
+Safety and workwear: Arbeitsschutz und Arbeitskleidung
+
+# enums
+Pending: Offen
+Paid: Bezahlt
+Shipped: Versandt
+Cancelled: Storniert
+Open: Offen
+Overdue: Überfällig
+Standard parcel: Paket
+Express delivery: Express
+Freight forwarding: Spedition
+Pickup at the warehouse: Abholung im Lager
+
+# breadcrumbs and titles of the admins
+Actions: Aktionen
+Default: Standard
+Order items: Bestellpositionen
+Order item list: Bestellpositionen
+Order item create: Neue Bestellposition
+Addresses: Adressen
+Address list: Adressen
+Address create: Neue Adresse
+Order list: Bestellungen
+Order create: Neue Bestellung
+Orders of the customer: Bestellungen des Kunden
+Customer list: Kunden
+Customer create: Neuer Kunde
+Invoice list: Rechnungen
+Invoice create: Neue Rechnung
+Product list: Produkte
+Product create: Neues Produkt
+Category list: Kategorien
+Category create: Neue Kategorie
+User list: Benutzer
+User create: Neuer Benutzer
+
+# tabs and groups of the forms and show pages
+General: Allgemein
+Order: Bestellung
+Note: Notiz
+Items: Positionen
+An item without a unit price gets the list price of its product.: Eine Position ohne Stückpreis erhält den Listenpreis ihres Produkts.
+Delivery: Lieferung
+Delivery address: Lieferadresse
+Customer: Kunde
+Address: Adresse
+Terms: Konditionen
+Notes: Notizen
+Address and terms: Adresse und Konditionen
+Invoice: Rechnung
+Payment: Zahlung
+Product: Produkt
+Accessories: Zubehör
+Picture: Bild
+Category: Kategorie
+Display: Darstellung
+Account: Konto
+Access: Zugriff
+
+# fields
+Number: Nummer
+Status: Status
+Order date: Bestelldatum
+Reference: Referenz
+"The customer's own reference, e.g. the number of their purchase order.": Die eigene Referenz des Kunden, z. B. die Nummer seiner Bestellung.
+Internal note: Interne Notiz
+Only for the staff.: Nur für die Mitarbeitenden.
+Search by name or customer number: Name oder Kundennummer suchen
+Shipping method: Versandart
+Shipped at: Versandt am
+Tracking number: Sendungsnummer
+Leave it empty to deliver to the customer's address.: Leer lassen, um an die Adresse des Kunden zu liefern.
+Recipient: Empfänger
+'Company or person, e.g. "Site Bahnhofplatz, Hofer Bau AG"': 'Firma oder Person, z. B. "Baustelle Bahnhofplatz, Hofer Bau AG"'
+Street: Strasse
+Postal code: PLZ
+City: Ort
+Country: Land
+Customer type: Kundentyp
+Ordered within: Bestellt in den
+Last 7 days: Letzten 7 Tagen
+Last 30 days: Letzten 30 Tagen
+Last 90 days: Letzten 90 Tagen
+Last 12 months: Letzten 12 Monaten
+Quantity: Menge
+Unit price: Stückpreis
+Amount: Betrag
+SKU or name: Artikelnummer oder Name
+Type: Typ
+Name: Name
+Company name: Firmenname
+Contact person: Kontaktperson
+VAT number: MWST-Nummer
+First name: Vorname
+Last name: Nachname
+Email: E-Mail
+Phone: Telefon
+Correspondence language: Korrespondenzsprache
+German: Deutsch
+French: Französisch
+Italian: Italienisch
+English: Englisch
+Account manager: Kundenbetreuung
+Nobody: Niemand
+Payment terms: Zahlungsfrist
+Prepayment: Vorauszahlung
+10 days: 10 Tage
+30 days: 30 Tage
+60 days: 60 Tage
+Discount: Rabatt
+'On the list prices, up to 30 %.': 'Auf die Listenpreise, bis 30 %.'
+Credit limit: Kreditlimite
+Active: Aktiv
+Inactive customers cannot order any more.: Inaktive Kunden können nicht mehr bestellen.
+Customer since: Kunde seit
+New customers: Neue Kunden
+No orders yet.: Noch keine Bestellungen.
+All %count% orders: Alle %count% Bestellungen
+Date: Datum
+Due: Fällig
+Paid on: Bezahlt am
+Leave it at 0 for the total of the order.: Bei 0 lassen für das Total der Bestellung.
+SKU: Artikelnummer
+Price: Preis
+Unit: Einheit
+Piece: Stück
+Set: Set
+Box: Schachtel
+Bag: Sack
+Pair: Paar
+Roll: Rolle
+Stock: Lagerbestand
+Low stock: Tiefer Lagerbestand
+List price without VAT.: Listenpreis ohne MWST.
+'Below %count% the list marks the product.': 'Unter %count% markiert die Liste das Produkt.'
+Inactive products cannot be ordered.: Inaktive Produkte können nicht bestellt werden.
+Products a salesperson offers together with this one.: Produkte, die der Verkauf zusammen mit diesem anbietet.
+Description: Beschreibung
+Section: Bereich
+'None: this is a section': 'Keiner: dies ist ein Bereich'
+Color: Farbe
+The color of the product pictures.: Die Farbe der Produktbilder.
+Position: Position
+The name to log in with.: Der Name für die Anmeldung.
+Leave it empty to keep the password.: Leer lassen, um das Passwort zu behalten.
+Roles: Rollen
+Enabled: Aktiviert
+Disabled users cannot log in.: Deaktivierte Benutzer können sich nicht anmelden.
+Pilot: Pilot
+'Pilots try the beta features (feature flags of the group "pilot").': 'Piloten testen die Beta-Funktionen (Feature-Flags der Gruppe "pilot").'
+Last login: Letzte Anmeldung
+
+# actions and messages
+Delivery note: Lieferschein
+Back to the order: Zurück zur Bestellung
+Print: Drucken
+Deliver to: Lieferung an
+Your reference: Ihre Referenz
+Packed: Verpackt
+Mark as shipped: Als versandt markieren
+Mark as paid: Als bezahlt markieren
+'Yes, mark as paid': 'Ja, als bezahlt markieren'
+Cancel: Abbrechen
+'Has invoice %number% of %customer% over %amount% been paid?': 'Wurde die Rechnung %number% von %customer% über %amount% bezahlt?'
+Invoice %number% is marked as paid.: Die Rechnung %number% ist als bezahlt markiert.
+Invoice %number% is paid already.: Die Rechnung %number% ist bereits bezahlt.
+'Invoices marked as paid: %count%': 'Als bezahlt markierte Rechnungen: %count%'
+'Orders marked as shipped: %count%': 'Als versandt markierte Bestellungen: %count%'
+'Orders not paid yet, left as they are: %count%': 'Noch nicht bezahlte Bestellungen, unverändert: %count%'
+Show: Anzeigen
+Edit: Bearbeiten
+Not for sale: Nicht im Verkauf
+Only %count% left: Nur noch %count% Stück
+In stock: An Lager
+'%name% has orders and cannot be deleted. Set the customer inactive instead.': '%name% hat Bestellungen und kann nicht gelöscht werden. Setzen Sie den Kunden stattdessen auf inaktiv.'
+'%name% is in orders and cannot be deleted. Set the product inactive instead.': '%name% ist in Bestellungen und kann nicht gelöscht werden. Setzen Sie das Produkt stattdessen auf inaktiv.'
+'%name% still has products or categories and cannot be deleted.': '%name% hat noch Produkte oder Kategorien und kann nicht gelöscht werden.'

@@ -1,0 +1,8 @@
+# The admins with the lock are listed in vivace_admin.yaml (extensions). The locks live in a cache pool of their own
+# (cache.yaml); with several web servers it must be one they share, such as Redis.
+vivace_admin_lock:
+    cache_pool: app.locks
+    # A short heartbeat, so that a second user who tries the lock sees the form open within seconds once the first
+    # one is done; the lock of a page closed without a release (a crash) ends after two minutes.
+    heartbeat: 10
+    ttl: 120

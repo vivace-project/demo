@@ -1,0 +1,11 @@
+{#
+    An enum as a colored badge, e.g. the status of an order; the enum gives the color (color()) and its label
+    (TranslatableInterface). Inline editing in the list (option "editable") still works: the theme wraps this block.
+#}
+{% extends '@VivaceAdmin/CRUD/list_enum.html.twig' %}
+
+{% block field %}
+    {%- if value is not null -%}
+        <span class="badge text-bg-{{ value.color }}">{{ value|trans }}</span>
+    {%- endif -%}
+{% endblock %}

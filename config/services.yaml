@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+parameters:
+    # a feature flag that APP_FEATURES does not name is off (vivace_feature_flag.yaml)
+    feature_flag_default: false
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            # the admins are defined below, with their tags
+            - '../src/Admin/*Admin.php'
+            - '../src/Entity/'
+            - '../src/Enum/'
+            - '../src/Kernel.php'
+
+    # SQLite checks foreign keys only when asked to: a customer with orders cannot be deleted
+    Doctrine\DBAL\Driver\AbstractSQLiteDriver\Middleware\EnableForeignKeys:
+        tags: [doctrine.middleware]
+
+    # the feature flags target the users of the group "pilot" as well
+    Vivace\FeatureFlagBundle\FeatureContextProviderInterface: '@App\Feature\FeatureContextProvider'
+
+    # minifies the HTML of the responses when HTML_MINIFY is on (.env, .env.prod)
+    Vivace\HtmlMin\HtmlMin: ~
+    Vivace\HtmlMin\Bridge\Symfony\HtmlMinifyListener:
+        arguments:
+            $enabled: '%env(bool:HTML_MINIFY)%'
+
+    # The admins: the code names the roles of the role security handler (ROLE_ADMIN_ORDER_LIST ...), the group the
+    # menu group (vivace_admin.yaml), item_icon the icon of the menu item.
+    admin.order:
+        class: App\Admin\OrderAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Order, controller: App\Controller\Admin\OrderAdminController, manager_type: orm, group: sales, label: Orders, item_icon: 'fas fa-receipt', default: true }
+
+    admin.customer:
+        class: App\Admin\CustomerAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Customer, controller: App\Controller\Admin\GuardedDeleteController, manager_type: orm, group: sales, label: Customers, item_icon: 'fas fa-users' }
+        calls:
+            - [addChild, ['@admin.customer_order', 'customer']]
+
+    # The orders of a customer (/admin/app/customer/{id}/order/list), a child admin of admin.customer. Its code does
+    # not start with "admin.customer.": the admin's route generator would take such a name for a route of the parent.
+    admin.customer_order:
+        class: App\Admin\CustomerOrderAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Order, controller: App\Controller\Admin\OrderAdminController, manager_type: orm, group: sales, label: Orders of the customer, show_in_dashboard: false }
+
+    admin.invoice:
+        class: App\Admin\InvoiceAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Invoice, controller: App\Controller\Admin\InvoiceAdminController, manager_type: orm, group: sales, label: Invoices, item_icon: 'fas fa-file-invoice' }
+
+    admin.product:
+        class: App\Admin\ProductAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Product, controller: App\Controller\Admin\GuardedDeleteController, manager_type: orm, group: catalog, label: Products, item_icon: 'fas fa-box', show_mosaic_button: true }
+
+    admin.category:
+        class: App\Admin\CategoryAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Category, controller: App\Controller\Admin\GuardedDeleteController, manager_type: orm, group: catalog, label: Categories, item_icon: 'fas fa-folder-tree' }
+
+    admin.user:
+        class: App\Admin\UserAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\User, manager_type: orm, group: system, label: Users, item_icon: 'fas fa-user-gear' }
+
+    # edited inside the order form only: the items as an inline table, the delivery address as an embedded form
+    admin.order_item:
+        class: App\Admin\OrderItemAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\OrderItem, manager_type: orm, group: sales, label: Order items, show_in_dashboard: false }
+
+    admin.address:
+        class: App\Admin\AddressAdmin
+        tags:
+            - { name: vivace.admin, model_class: App\Entity\Address, manager_type: orm, group: sales, label: Addresses, show_in_dashboard: false }

@@ -1,0 +1,8 @@
+{# A whole percentage as the field stores it (5 for 5 %), not a fraction as Vivace's percent template expects #}
+{% extends '@VivaceAdmin/CRUD/base_show_field.html.twig' %}
+
+{% block field %}
+    {%- if value is not null -%}
+        {{ value }} %
+    {%- endif -%}
+{% endblock %}

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../vendor/symfony/routing/Loader/schema/routing.schema.json
+# The stylesheet of the custom colors (vivace_adminlte_theme.yaml), under a route of the name the theme's templates
+# link. Not below /bundles/, where the theme's own route has it: PHP's built-in web server answers a missing file in a
+# directory that exists by itself, without the application.
+vivace_adminlte_theme_colors:
+    path: /theme/custom-colors.css
+    controller: Vivace\AdminlteThemeBundle\Controller\ColorsController
+    methods: [GET, HEAD]

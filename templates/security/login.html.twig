@@ -1,0 +1,51 @@
+{#
+    The login page on the theme's login layout. It lists the demo users, so that visitors can try the roles.
+#}
+{% extends '@VivaceAdminlteTheme/security/layout.html.twig' %}
+
+{% block meta_tags %}
+    {{ parent() }}
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+{% endblock %}
+
+{% block title %}{{ 'Log in'|trans }} - Vivace Demo{% endblock %}
+
+{% block login_content %}
+    <h1 class="login-box-msg h5">{{ 'Log in to the demo'|trans }}</h1>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_login') }}">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" id="username" name="_username" value="{{ last_username }}"
+                   placeholder="{{ 'Username'|trans }}" aria-label="{{ 'Username'|trans }}" autocomplete="username" required autofocus>
+            <span class="input-group-text"><i class="fas fa-user" aria-hidden="true"></i></span>
+        </div>
+        <div class="input-group mb-3">
+            <input type="password" class="form-control" id="password" name="_password"
+                   placeholder="{{ 'Password'|trans }}" aria-label="{{ 'Password'|trans }}" autocomplete="current-password" required>
+            <span class="input-group-text"><i class="fas fa-lock" aria-hidden="true"></i></span>
+        </div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">{{ 'Log in'|trans }}</button>
+        </div>
+    </form>
+{% endblock %}
+
+{% block login_footer %}
+    <div class="card mt-3">
+        <div class="card-body small">
+            <p class="mb-2">{{ 'Demo users, all with the password:'|trans }} <code>demo</code></p>
+            <table class="table table-sm mb-0">
+                <tbody>
+                    {% for username, role in {anna: 'Administrator', marco: 'Sales', sophie: 'Sales', petra: 'Accounting', lukas: 'Catalog'} %}
+                        <tr><td><code>{{ username }}</code></td><td>{{ role|trans }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

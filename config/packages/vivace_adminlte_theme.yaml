@@ -1,0 +1,33 @@
+# The look of the Vivace website's admin screenshots: a dark sidebar, a white header and Vivace's teal as the primary
+# color. The badges of the order statuses and the stat boxes use the custom colors below (text-bg-<name>).
+vivace_adminlte_theme:
+    skin: vivace
+    colors:
+        # the primary color, a little lighter in the dark color mode; both carry white text
+        brand: { light: '#08705F', dark: '#0A7A68' }
+        ink: '#16171D'
+        pending: '#F2C46D'
+        paid: '#1D4E89'
+        shipped: '#08705F'
+        cancelled: '#9B2C2C'
+        # sums on the dashboard and in the sales report; lighter in the dark color mode, where the theme's graphite
+        # would vanish against the page
+        charcoal: { light: '#32363C', dark: '#565C68' }
+    skins:
+        vivace:
+            header: { background: body }
+            sidebar: { background: ink, theme: dark }
+            primary: brand
+
+    brand:
+        text: vivace
+        logo:
+            light: images/vivace-mark.svg
+
+    layout:
+        # the breadcrumb in the header bar, as in Vivace: the page title, its tabs and actions then share one line
+        breadcrumb: header
+
+    list:
+        # filters under the column headers where the admin puts them (FilterPosition), the others in the panel
+        filter_position: panel

@@ -1,0 +1,31 @@
+{#
+    The best-selling products, a beta block of the dashboard (App\Block\TopProductsBlockService, behind the feature
+    flag "dashboard_top_products").
+#}
+{% extends vivace_block.templates.block_base %}
+
+{% block block %}
+    <div class="card card-outline card-primary mb-3">
+        <div class="card-header d-flex align-items-center">
+            <h3 class="card-title"><i class="fas fa-ranking-star me-1" aria-hidden="true"></i> {{ settings.title|trans({'%days%': settings.days}) }}</h3>
+            <span class="badge text-bg-pending ms-auto">{{ 'Beta'|trans }}</span>
+        </div>
+        <ul class="list-group list-group-flush">
+            {% for product in products %}
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between gap-2">
+                        {% if product_admin.hasAccess('show') %}
+                            <a href="{{ product_admin.generateUrl('show', {id: product.id}) }}" class="text-truncate">{{ product.sku }} {{ product.name }}</a>
+                        {% else %}
+                            <span class="text-truncate">{{ product.sku }} {{ product.name }}</span>
+                        {% endif %}
+                        <span class="text-nowrap">{{ product.revenue|app_money(0) }}</span>
+                    </div>
+                    <meter class="demo-meter" min="0" max="{{ highest }}" value="{{ product.revenue }}" title="{{ product.quantity }} x {{ product.sku }}"></meter>
+                </li>
+            {% else %}
+                <li class="list-group-item text-body-secondary">{{ 'No sales in this period.'|trans }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{# Paid, open, or overdue: an open invoice whose due date has passed #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    {{- include('admin/invoice/status_badge.html.twig', {invoice: object}) -}}
+{% endblock %}

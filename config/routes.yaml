@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+
+# The CSV download of the sales report, gated by the route default _feature_enabled instead of an attribute on the
+# controller (the page itself uses the attribute, App\Controller\SalesReportController)
+sales_report_csv:
+    path: /admin/sales-report.csv
+    controller: App\Controller\SalesReportController::csv
+    defaults:
+        _feature_enabled: sales_report

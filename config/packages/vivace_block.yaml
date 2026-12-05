@@ -1,0 +1,10 @@
+# The blocks of the dashboard (vivace_admin.yaml); the block services of the application register themselves
+# (App\Block, tag vivace.block).
+vivace_block:
+    blocks:
+        vivace.admin.block.admin_list:
+            contexts: [admin]
+        vivace.admin.block.stats:
+            contexts: [admin]
+        vivace.admin.block.admin_preview:
+            contexts: [admin]

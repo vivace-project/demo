@@ -1,0 +1,30 @@
+{#
+    The preview of a product before it is saved (preview mode of ProductAdmin): the card as the shop shows it, with the
+    form's unsaved values. The theme's preview template adds the buttons to accept or decline.
+#}
+{% extends '@VivaceAdmin/CRUD/preview.html.twig' %}
+
+{% block preview %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card mb-3">
+                <img src="{{ product_image(object) }}" alt="" class="card-img-top">
+                <div class="card-body">
+                    <div class="small text-body-secondary">{{ object.sku }} - {{ object.category ? object.category.path : '' }}</div>
+                    <h3 class="h4 card-title mt-1">{{ object.name }}</h3>
+                    <p class="card-text">{{ object.description }}</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="h4 mb-0">{{ object.price|app_money }}</span>
+                        {% if not object.active %}
+                            <span class="badge text-bg-secondary">{{ 'Not for sale'|trans }}</span>
+                        {% elseif object.lowOnStock %}
+                            <span class="badge text-bg-pending">{{ 'Only %count% left'|trans({'%count%': object.stock}) }}</span>
+                        {% else %}
+                            <span class="badge text-bg-shipped">{{ 'In stock'|trans }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

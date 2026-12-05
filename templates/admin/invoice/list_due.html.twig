@@ -1,0 +1,8 @@
+{# The due date, in red for an overdue invoice #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    {%- if value is not empty -%}
+        <time datetime="{{ value|date('Y-m-d') }}"{% if object.overdue %} class="text-danger fw-semibold"{% endif %}>{{ value|app_date }}</time>
+    {%- endif -%}
+{% endblock %}

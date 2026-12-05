@@ -1,0 +1,7 @@
+{% extends '@VivaceAdmin/CRUD/base_show_field.html.twig' %}
+
+{% block field %}
+    {%- for role in value -%}
+        <span class="badge text-bg-secondary me-1">{{ role|trans }}</span>
+    {%- endfor -%}
+{% endblock %}

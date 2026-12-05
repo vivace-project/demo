@@ -1,0 +1,7 @@
+{# The custom action "Delivery note" in the list: a page to print (OrderAdminController::deliveryNoteAction()) #}
+{% if admin.hasRoute('delivery_note') and admin.hasAccess('deliveryNote', object) -%}
+    {%- set label = 'Delivery note'|trans -%}
+    <a href="{{ admin.generateObjectUrl('delivery_note', object) }}" class="btn btn-sm btn-outline-secondary" title="{{ label }}">
+        <i class="fas fa-print" aria-hidden="true"></i><span class="visually-hidden">{{ label }}</span>
+    </a>
+{%- endif %}

@@ -1,0 +1,31 @@
+{# The newest orders of a customer on the show page, with a link to all of them (the child admin) #}
+<td colspan="2" class="p-0">
+    {% set orders = admin.child('admin.customer_order') %}
+    <table class="table table-sm align-middle mb-0">
+        <tbody>
+            {% for order in value|slice(0, 8) %}
+                <tr>
+                    <td>
+                        {% if orders.hasAccess('show', order) %}
+                            <a href="{{ orders.generateObjectUrl('show', order, {id: admin.urlSafeIdentifier(object)}) }}">{{ order }}</a>
+                        {% else %}
+                            {{ order }}
+                        {% endif %}
+                    </td>
+                    <td>{{ order.orderDate|app_date }}</td>
+                    <td><span class="badge text-bg-{{ order.status.color }}">{{ order.status|trans }}</span></td>
+                    <td class="text-end">{{ order.total|app_money }}</td>
+                </tr>
+            {% else %}
+                <tr><td class="text-body-secondary">{{ 'No orders yet.'|trans }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if value|length > 0 and orders.hasAccess('list') %}
+        <div class="p-2">
+            <a href="{{ admin.generateUrl('admin.customer_order.list', {id: admin.urlSafeIdentifier(object)}) }}" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-receipt" aria-hidden="true"></i> {{ 'All %count% orders'|trans({'%count%': value|length}) }}
+            </a>
+        </div>
+    {% endif %}
+</td>

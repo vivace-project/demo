@@ -1,0 +1,14 @@
+{# The chart "Orders per week" of the dashboard (App\Block\OrdersPerWeekBlockService) #}
+{% extends vivace_block.templates.block_base %}
+
+{% block block %}
+    <div class="card card-outline card-primary mb-3">
+        <div class="card-header d-flex align-items-center">
+            <h3 class="card-title"><i class="fas fa-chart-column me-1" aria-hidden="true"></i> {{ settings.title|trans }}</h3>
+            <span class="ms-auto small text-body-secondary">{{ '%count% orders in %weeks% weeks'|trans({'%count%': total|app_number, '%weeks%': settings.weeks}) }}</span>
+        </div>
+        <div class="card-body">
+            {{ include('chart/bars.html.twig', {chart: chart, label: settings.title|trans, format: 'number'}) }}
+        </div>
+    </div>
+{% endblock %}

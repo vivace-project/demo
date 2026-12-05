@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the demo does not work as its README describes.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not report security problems here, see the [security policy](https://github.com/vivace-project/demo/security/policy). A problem of a Vivace package belongs in its own repository.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit of the demo
+      placeholder: 'a1b2c3d'
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: PHP version and browser
+      placeholder: 'PHP 8.4.2, Firefox 147'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What did you do, as which user, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Minimal steps after `php bin/console app:demo:reset`.
+    validations:
+      required: true

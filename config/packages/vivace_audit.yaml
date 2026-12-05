@@ -1,0 +1,6 @@
+# Orders, customers and products implement AuditInterface; the history of a record is under "History" in its admin, the
+# audit log of all entries in System › Audit log (vivace_admin.yaml) for the administrator.
+vivace_audit:
+    # SQLite returns decimals without trailing zeros ("249" for a price of "249.00"), so saving a form that leaves a
+    # price alone would be a change of the price
+    ignore_decimal_notation: true

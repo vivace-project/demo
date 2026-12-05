@@ -1,0 +1,11 @@
+{# The number of products of a category, linked to the product list filtered by it #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    {%- set products = admin.configurationPool.adminByAdminCode('admin.product') -%}
+    {%- if object.parent is not null and products.hasAccess('list') -%}
+        <a href="{{ products.generateUrl('list', {filter: {category: {value: [object.id]}}}) }}">{{ value|length }}</a>
+    {%- elseif object.parent is not null -%}
+        {{ value|length }}
+    {%- endif -%}
+{% endblock %}

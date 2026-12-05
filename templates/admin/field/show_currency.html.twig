@@ -1,0 +1,7 @@
+{% extends '@VivaceAdmin/CRUD/show_currency.html.twig' %}
+
+{% block field %}
+    {%- if value is not null -%}
+        {{ value|app_money }}
+    {%- endif -%}
+{% endblock %}

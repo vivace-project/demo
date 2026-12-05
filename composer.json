@@ -1,0 +1,127 @@
+{
+    "name": "vivace-project/demo",
+    "description": "Demo application of Vivace: the Vivace admin with Doctrine ORM, the AdminLTE theme, the admin lock and feature flag bundles and HtmlMin",
+    "license": "MIT",
+    "type": "project",
+    "keywords": [
+        "admin",
+        "demo",
+        "symfony",
+        "vivace"
+    ],
+    "authors": [
+        {
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/demo/graphs/contributors"
+        }
+    ],
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/demo/issues",
+        "source": "https://github.com/vivace-project/demo",
+        "security": "https://github.com/vivace-project/demo/security/policy"
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "ext-intl": "*",
+        "ext-pdo_sqlite": "*",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "doctrine/orm": "^3.8",
+        "phpoffice/phpspreadsheet": "^5.12",
+        "symfony/asset": "8.2.*",
+        "symfony/clock": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/flex": "^2",
+        "symfony/form": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/monolog-bundle": "^4.1",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/stimulus-bundle": "^3.8",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "twig/extra-bundle": "^3.31",
+        "twig/intl-extra": "^3.31",
+        "vivace-project/admin-bundle": "^1.0",
+        "vivace-project/admin-lock-bundle": "^1.0",
+        "vivace-project/admin-orm-bundle": "^1.0",
+        "vivace-project/adminlte-theme-bundle": "^1.0",
+        "vivace-project/audit-bundle": "^1.0",
+        "vivace-project/block-bundle": "^1.0",
+        "vivace-project/exporter": "^1.0",
+        "vivace-project/feature-flag-bundle": "^1.0",
+        "vivace-project/form-extensions": "^1.0",
+        "vivace-project/html-min": "^1.0",
+        "vivace-project/twig-extensions": "^1.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-doctrine": "^2.0",
+        "phpunit/phpunit": "^12.5 || ^13.0",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/debug-bundle": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": true,
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ]
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false,
+            "require": "8.2.*"
+        },
+        "symfony-assets-install": "relative"
+    }
+}

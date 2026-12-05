@@ -1,0 +1,12 @@
+# Dates and amounts in the formats of the user's language (App\Twig\AppExtension), in every list and show page
+vivace_admin_orm:
+    templates:
+        types:
+            list:
+                date: admin/field/list_date.html.twig
+                datetime: admin/field/list_datetime.html.twig
+                currency: admin/field/list_currency.html.twig
+            show:
+                date: admin/field/show_date.html.twig
+                datetime: admin/field/show_datetime.html.twig
+                currency: admin/field/show_currency.html.twig

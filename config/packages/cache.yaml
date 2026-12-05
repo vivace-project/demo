@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../schema.json
+cache:
+    pools:
+        # the locks of the admin lock bundle (vivace_admin_lock.yaml)
+        app.locks:
+            adapter: cache.adapter.filesystem

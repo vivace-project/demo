@@ -1,0 +1,45 @@
+# Checks and tests of the demo: on every push and pull request, and once a week
+# against the newest releases of Symfony and the Vivace packages, without a commit.
+# The demo is an application: it is tested with the versions of its composer.lock
+# once it commits one, and never with the lowest ones composer.json allows.
+#
+# All jobs come from the reusable workflows of vivace-project/.github.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '47 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Lint (composer.json, the container, the Twig templates, the YAML files and the
+  # Doctrine mapping), the coding standard, PHPStan and the functional tests, which
+  # load the demo data into SQLite first.
+  php:
+    name: PHP
+    uses: vivace-project/.github/.github/workflows/php.yml@2d033a5ac4d7ce7024ff0dfc6c019e43a8fc04bd # v1.1.0
+    with:
+      lowest: false
+      php-highest: '["8.4", "8.5"]'
+      extensions: intl, pdo_sqlite, sqlite3
+      lint: |
+        php bin/console lint:container
+        php bin/console lint:twig templates
+        php bin/console lint:yaml config translations
+        php bin/console doctrine:schema:validate --skip-sync
+
+  workflows:
+    name: Workflows
+    uses: vivace-project/.github/.github/workflows/workflows.yml@2d033a5ac4d7ce7024ff0dfc6c019e43a8fc04bd # v1.1.0

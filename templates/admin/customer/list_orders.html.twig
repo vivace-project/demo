@@ -1,0 +1,13 @@
+{# The number of orders of a customer, linked to the customer's orders (the child admin admin.customer_order) #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    {%- set orders = admin.child('admin.customer_order') -%}
+    {%- if orders.hasAccess('list') -%}
+        <a href="{{ admin.generateUrl('admin.customer_order.list', {id: admin.urlSafeIdentifier(object)}) }}" class="badge text-bg-secondary text-decoration-none">
+            <i class="fas fa-receipt me-1" aria-hidden="true"></i>{{ value|length }}
+        </a>
+    {%- else -%}
+        {{ value|length }}
+    {%- endif -%}
+{% endblock %}

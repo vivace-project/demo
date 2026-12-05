@@ -1,0 +1,149 @@
+/*
+ * The few styles of the demo's own parts: the brand text, the avatar in the header, the columns of the order form,
+ * the charts of the dashboard and the sales report, amounts in lists. Colors come from the theme's variables, so the
+ * dark color mode works as well.
+ */
+
+/* the word mark of the website's screenshots */
+.brand-link .brand-text {
+    font-style: italic;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em;
+    font-size: 1.35rem;
+}
+
+.demo-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bs-primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/*
+ * A card beside a column of cards: in the order form, "Delivery" beside "Order" and "Items". The theme puts the cards
+ * of a tab in one row of Bootstrap's grid, where "Items" would start below the taller of the first two cards; a grid
+ * of two columns with the narrow card over both rows lets each column close up.
+ */
+@media (min-width: 992px) {
+    .row:has(> .demo-aside) {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto 1fr;
+        align-items: start;
+    }
+
+    .row:has(> .demo-aside) > * {
+        width: auto;
+    }
+
+    .row > .demo-aside {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}
+
+/* amounts line up on the right */
+td.vivace-ba-list-field-currency,
+th.vivace-ba-list-field-header-currency {
+    text-align: end;
+}
+
+.demo-amount {
+    white-space: nowrap;
+}
+
+.demo-thumbnail {
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.demo-swatch {
+    vertical-align: -3px;
+}
+
+.demo-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.demo-chart-grid line {
+    stroke: var(--bs-border-color);
+    stroke-width: 1;
+}
+
+.demo-chart text {
+    fill: var(--bs-secondary-color);
+    font-size: 12px;
+}
+
+.demo-chart-series-0 {
+    fill: var(--bs-primary);
+    fill-opacity: 0.35;
+}
+
+.demo-chart-series-1 {
+    fill: var(--bs-paid);
+    fill-opacity: 0.35;
+}
+
+.demo-chart-bar-current .demo-chart-series-0,
+.demo-chart-bar-current .demo-chart-series-1 {
+    fill-opacity: 1;
+}
+
+.demo-chart-bar:hover rect {
+    fill-opacity: 0.8;
+}
+
+.demo-legend {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+.demo-legend.demo-chart-series-0 {
+    background: var(--bs-primary);
+}
+
+.demo-legend.demo-chart-series-1 {
+    background: var(--bs-paid);
+}
+
+.demo-meter {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 4px;
+}
+
+.demo-meter::-webkit-meter-optimum-value {
+    background: var(--bs-primary);
+}
+
+.demo-meter::-moz-meter-bar {
+    background: var(--bs-primary);
+}
+
+.demo-checkbox {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 3px;
+}
+
+@media print {
+    .demo-delivery-note .card {
+        border: 0;
+        box-shadow: none;
+    }
+}

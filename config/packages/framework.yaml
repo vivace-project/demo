@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.json
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # The admin and the login keep their CSRF tokens in the session; the admin's scripts do not send the tokens of
+    # Symfony's stateless CSRF protection.
+    csrf_protection: true
+
+    # Note that the session will be started ONLY if you read or write from it.
+    session:
+        isolate_attributes: true
+
+    default_locale: en
+    # the languages of the switch in the header (App\Controller\LocaleController)
+    enabled_locales: [en, de]
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

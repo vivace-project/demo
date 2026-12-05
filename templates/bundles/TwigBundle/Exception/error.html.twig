@@ -1,0 +1,7 @@
+{# Symfony's error pages on the theme's error page #}
+{% extends '@VivaceAdminlteTheme/error.html.twig' %}
+
+{% block meta_tags %}
+    {{ parent() }}
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+{% endblock %}

@@ -1,0 +1,8 @@
+{# A country code with the country's name in the user's language #}
+{% extends '@VivaceAdmin/CRUD/base_show_field.html.twig' %}
+
+{% block field %}
+    {%- if value is not empty -%}
+        {{ value|country_name }}
+    {%- endif -%}
+{% endblock %}

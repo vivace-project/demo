@@ -1,0 +1,5 @@
+{% extends '@VivaceAdmin/CRUD/base_show_field.html.twig' %}
+
+{% block field %}
+    {{- include('admin/invoice/status_badge.html.twig', {invoice: object}) -}}
+{% endblock %}

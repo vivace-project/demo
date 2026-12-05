@@ -1,0 +1,14 @@
+# Feature flags of the demo (App\Feature\Features has their names). Each one is on for everybody when APP_FEATURES says
+# so (.env), and in addition for the users, roles or groups listed here; App\Feature\FeatureContextProvider puts the
+# users marked as "pilot" into the group "pilot".
+vivace_feature_flag:
+    features:
+        sales_report:
+            enabled: '%env(bool:default:feature_flag_default:key:sales_report:json:APP_FEATURES)%'
+            description: 'Sales report: revenue per month, top customers, CSV download (beta)'
+            groups: ['pilot']
+
+        dashboard_top_products:
+            enabled: '%env(bool:default:feature_flag_default:key:dashboard_top_products:json:APP_FEATURES)%'
+            description: 'Dashboard block "Top products" (beta)'
+            roles: ['ROLE_CATALOG']

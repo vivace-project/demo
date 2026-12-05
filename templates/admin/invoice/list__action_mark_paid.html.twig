@@ -1,0 +1,7 @@
+{# The custom action "Mark as paid" in the list, for open invoices; it asks first (InvoiceAdminController) #}
+{% if not object.paid and admin.hasRoute('mark_paid') and admin.hasAccess('markPaid', object) -%}
+    {%- set label = 'Mark as paid'|trans -%}
+    <a href="{{ admin.generateObjectUrl('mark_paid', object) }}" class="btn btn-sm btn-outline-success" title="{{ label }}">
+        <i class="fas fa-check" aria-hidden="true"></i><span class="visually-hidden">{{ label }}</span>
+    </a>
+{%- endif %}

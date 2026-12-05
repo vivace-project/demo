@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../vendor/symfony/routing/Loader/schema/routing.schema.json
+vivace_admin:
+    resource: '@VivaceAdminBundle/Resources/config/routing/vivace_admin.php'
+    prefix: /admin
+
+vivace_admin_routes:
+    resource: .
+    type: vivace_admin
+    prefix: /admin

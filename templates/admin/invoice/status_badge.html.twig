@@ -1,0 +1,7 @@
+{%- if invoice.paid -%}
+    <span class="badge text-bg-shipped">{{ invoice.status|trans }}</span>
+{%- elseif invoice.overdue -%}
+    <span class="badge text-bg-cancelled">{{ 'Overdue'|trans }}</span>
+{%- else -%}
+    <span class="badge text-bg-pending">{{ invoice.status|trans }}</span>
+{%- endif -%}

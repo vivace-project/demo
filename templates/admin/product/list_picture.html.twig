@@ -1,0 +1,6 @@
+{# A small picture of the product (App\Service\ProductImage) #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    <img src="{{ product_image(object) }}" alt="" class="demo-thumbnail" width="48" height="36" loading="lazy">
+{% endblock %}

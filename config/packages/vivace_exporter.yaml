@@ -1,0 +1,4 @@
+# The formats of the export button in every list; XLSX needs phpoffice/phpspreadsheet.
+vivace_exporter:
+    exporter:
+        default_writers: [csv, xlsx, json]

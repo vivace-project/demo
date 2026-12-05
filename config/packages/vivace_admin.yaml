@@ -1,0 +1,118 @@
+vivace_admin:
+    title: 'Vivace Demo'
+    title_logo: 'images/vivace-mark.svg'
+
+    # the menu only shows what the role security handler grants (config/packages/security.yaml)
+    security:
+        handler: vivace.admin.security.handler.role
+        role_super_admin: ROLE_SUPER_ADMIN
+
+    options:
+        default_translation_domain: messages
+        pager_links: 5
+        # the actions of a list row as icons; the label stays as tooltip and for screen readers
+        list_action_button_content: icon
+
+    # labels from the field names in sentence case ("Shipping method"), the keys of their German translations
+    default_admin_services:
+        label_translator_strategy: App\Admin\SentenceCaseLabelStrategy
+
+    # only the products have the mosaic view (their tag sets show_mosaic_button)
+    show_mosaic_button: false
+
+    global_search:
+        empty_boxes: hide
+
+    templates:
+        layout: admin/layout.html.twig
+
+    assets:
+        extra_stylesheets:
+            - css/demo.css
+
+    # the lock bundle's admin extension, for the admins whose records two people should not edit at the same time
+    extensions:
+        vivace_admin_lock.admin_extension:
+            admins:
+                - admin.order
+                - admin.customer
+                - admin.customer_order
+                - admin.product
+                - admin.invoice
+
+    dashboard:
+        groups:
+            sales:
+                label: Sales
+                icon: 'fas fa-cart-shopping'
+            catalog:
+                label: Catalog
+                icon: 'fas fa-cube'
+            system:
+                label: System
+                icon: 'fas fa-sliders'
+                # the audit bundle registers its log in a group of its own, which configured groups leave out
+                items:
+                    - admin.user
+                    - vivace_audit.admin.audit_entry
+
+        # The blocks about orders, customers and invoices only for the roles that may see their lists (Vivace's
+        # stats and preview blocks deny access otherwise); the catalog role sees the menu and the beta block.
+        blocks:
+            # the stat boxes of the top row; three count the records of an admin with a filter, the revenue is a sum
+            - type: vivace.admin.block.stats
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: top
+              class: 'col-12 col-sm-6 col-xl-3'
+              settings:
+                  code: admin.order
+                  text: Open orders
+                  icon: 'fas fa-receipt'
+                  color: shipped
+                  filters:
+                      status: { value: [pending, paid] }
+            - type: App\Block\RevenueBlockService
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: top
+              class: 'col-12 col-sm-6 col-xl-3'
+            - type: vivace.admin.block.stats
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: top
+              class: 'col-12 col-sm-6 col-xl-3'
+              settings:
+                  code: admin.customer
+                  text: New customers, 30 days
+                  icon: 'fas fa-user-plus'
+                  color: paid
+                  filters:
+                      new: { value: 30 }
+            - type: vivace.admin.block.stats
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: top
+              class: 'col-12 col-sm-6 col-xl-3'
+              settings:
+                  code: admin.invoice
+                  text: Overdue invoices
+                  icon: 'fas fa-file-invoice-dollar'
+                  color: pending
+                  filters:
+                      overdue: { value: 1 }
+
+            - type: App\Block\OrdersPerWeekBlockService
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: left
+            # the newest orders, through the order admin and its list fields
+            - type: vivace.admin.block.admin_preview
+              roles: [ROLE_SALES, ROLE_ACCOUNTING]
+              position: left
+              settings:
+                  code: admin.order
+                  text: Latest orders
+                  icon: 'fas fa-receipt'
+                  limit: 6
+
+            - type: vivace.admin.block.admin_list
+              position: right
+            # beta: only for the users the feature flag "dashboard_top_products" targets (vivace_feature_flag.yaml)
+            - type: App\Block\TopProductsBlockService
+              position: right

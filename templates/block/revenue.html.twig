@@ -1,0 +1,19 @@
+{#
+    The revenue of the last days as a stat box (App\Block\RevenueBlockService), in the markup of the theme's stats block.
+#}
+{% extends vivace_block.templates.block_base %}
+
+{% block block %}
+    <div class="small-box text-bg-{{ settings.color }}">
+        <div class="inner">
+            <h3>{{ revenue|app_number }}</h3>
+            <p>{{ settings.text|trans({'%days%': settings.days}) }}</p>
+        </div>
+        {{ (settings.icon ~ ' small-box-icon')|parse_icon }}
+        {% if url %}
+            <a href="{{ url }}" class="small-box-footer">
+                {{ 'stats_view_more'|trans({}, 'VivaceAdminBundle') }} <i class="fas fa-arrow-circle-right" aria-hidden="true"></i>
+            </a>
+        {% endif %}
+    </div>
+{% endblock %}

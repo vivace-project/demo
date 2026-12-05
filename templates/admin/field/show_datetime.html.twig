@@ -1,0 +1,7 @@
+{% extends '@VivaceAdmin/CRUD/show_datetime.html.twig' %}
+
+{% block field %}
+    {%- if value is not empty -%}
+        <time datetime="{{ value|date('c') }}">{{ value|app_datetime }}</time>
+    {%- endif -%}
+{% endblock %}

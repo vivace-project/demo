@@ -1,0 +1,10 @@
+{# The stock, marked when the product should be reordered #}
+{% extends get_admin_template('base_list_field', admin.code) %}
+
+{% block field %}
+    {%- if object.lowOnStock -%}
+        <span class="badge text-bg-pending" title="{{ 'Low stock'|trans }}">{{ value }}</span>
+    {%- else -%}
+        {{ value }}
+    {%- endif -%}
+{% endblock %}

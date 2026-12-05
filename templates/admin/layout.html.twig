@@ -1,0 +1,66 @@
+{#
+    The admin's layout of the demo: the theme's layout with the language switch in the header, the user menu (with
+    the beta features the user sees, checked with feature_enabled()) and a footer in the sidebar.
+#}
+{% extends '@VivaceAdmin/standard_layout.html.twig' %}
+
+{% block meta_tags %}
+    {{ parent() }}
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+{% endblock %}
+
+{% block adminlte4_navbar_items %}
+    <li class="nav-item dropdown">
+        <a class="nav-link" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false" title="{{ 'Language'|trans }}">
+            <i class="fas fa-language" aria-hidden="true"></i>
+            <span class="d-none d-md-inline text-uppercase">{{ app.request.locale }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            {% for locale, name in {en: 'English', de: 'Deutsch'} %}
+                <li>
+                    <a class="dropdown-item{% if app.request.locale == locale %} active{% endif %}" href="{{ path('app_locale', {locale: locale}) }}" lang="{{ locale }}"
+                       {%- if app.request.locale == locale %} aria-current="true"{% endif %}>{{ name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </li>
+{% endblock %}
+
+{% block vivace_top_nav_menu_user_block %}
+    {% set user = app.user %}
+    <li class="nav-item dropdown user-menu">
+        <a class="nav-link d-flex align-items-center gap-2" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
+            <span class="demo-avatar" aria-hidden="true">{{ user.initials }}</span>
+            <span class="d-none d-md-inline">{{ user }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-header">
+                <strong class="d-block text-body">{{ user }}</strong>
+                {{ user.roleLabels|map(role => role|trans)|join(', ') }}
+            </li>
+            {% set beta = constant('App\\Feature\\Features::BETA')|filter((label, feature) => feature_enabled(feature)) %}
+            {% if beta is not empty %}
+                <li><hr class="dropdown-divider"></li>
+                <li class="dropdown-header">{{ 'Beta features'|trans }}</li>
+                {% for label in beta %}
+                    <li><span class="dropdown-item-text small"><i class="fas fa-flask text-primary me-1" aria-hidden="true"></i> {{ label|trans }}</span></li>
+                {% endfor %}
+            {% endif %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <a class="dropdown-item" href="{{ path('app_logout') }}">
+                    <i class="fas fa-right-from-bracket me-1" aria-hidden="true"></i> {{ 'Log out'|trans }}
+                </a>
+            </li>
+        </ul>
+    </li>
+{% endblock %}
+
+{% block side_bar_after_nav_content %}
+    <div class="small adminlte4-sidebar-swap">
+        <div class="adminlte4-sidebar-full">{{ 'Vivace demo with fictive data'|trans }}</div>
+        <span class="adminlte4-sidebar-mini" title="{{ 'Vivace demo'|trans }}">
+            <i class="nav-icon fas fa-circle-info" aria-hidden="true"></i>
+        </span>
+    </div>
+{% endblock %}
