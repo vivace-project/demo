@@ -29,7 +29,7 @@ jobs:
   # load the demo data into SQLite first.
   php:
     name: PHP
-    uses: vivace-project/.github/.github/workflows/php.yml@2d033a5ac4d7ce7024ff0dfc6c019e43a8fc04bd # v1.1.0
+    uses: vivace-project/.github/.github/workflows/php.yml@16885665adab08cf6248f86ab6daeb4be90131b1 # v1.1.0
     with:
       lowest: false
       php-highest: '["8.4", "8.5"]'
@@ -42,4 +42,4 @@ jobs:
 
   workflows:
     name: Workflows
-    uses: vivace-project/.github/.github/workflows/workflows.yml@2d033a5ac4d7ce7024ff0dfc6c019e43a8fc04bd # v1.1.0
+    uses: vivace-project/.github/.github/workflows/workflows.yml@16885665adab08cf6248f86ab6daeb4be90131b1 # v1.1.0
