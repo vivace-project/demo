@@ -1,9 +1,9 @@
-# Checks and tests of the demo: on every push and pull request, and once a week
-# against the newest releases of Symfony and the Vivace packages, without a commit.
-# The demo is an application: it is tested with the versions of its composer.lock
-# once it commits one, and never with the lowest ones composer.json allows.
+# Checks and tests of the demo: on every push and pull request, and once a week.
+# The demo is an application: it is tested with the versions of its composer.lock,
+# never with the lowest ones composer.json allows; Dependabot proposes the updates.
 #
-# All jobs come from the reusable workflows of vivace-project/.github.
+# The PHP checks and the check of the workflows come from the reusable workflows of
+# vivace-project/.github; the image of the Dockerfile is the demo's own job.
 
 name: CI
 
@@ -43,3 +43,39 @@ jobs:
   workflows:
     name: Workflows
     uses: vivace-project/.github/.github/workflows/workflows.yml@16885665adab08cf6248f86ab6daeb4be90131b1 # v1.1.0
+
+  # The image of the Dockerfile: built, started with plain HTTP and logged in to,
+  # which needs the demo data that its entrypoint loads.
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --tag vivace-demo .
+
+      - name: Start the container and log in
+        run: |
+          docker run --detach --name demo --publish 8080:80 --env SERVER_NAME=:80 vivace-demo
+          for _ in $(seq 60); do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:8080/login; then
+              break
+            fi
+            sleep 2
+          done
+          jar=$(mktemp)
+          token=$(curl --silent --fail --cookie-jar "$jar" http://127.0.0.1:8080/login \
+            | grep --only-matching 'name="_csrf_token" value="[^"]*"' | cut -d '"' -f 4)
+          curl --silent --fail --cookie "$jar" --cookie-jar "$jar" --output /dev/null \
+            --data-urlencode _username=anna --data-urlencode _password=demo --data-urlencode "_csrf_token=$token" \
+            http://127.0.0.1:8080/login
+          curl --silent --fail --cookie "$jar" http://127.0.0.1:8080/admin/dashboard | grep --quiet 'Admin Dashboard'
+
+      - name: Show the log of the container
+        if: failure()
+        run: docker logs demo
