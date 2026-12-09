@@ -32,7 +32,9 @@ final class TranslationTest extends DemoWebTestCase
         self::assertStringContainsString('Bestelldatum', $text, 'a label of the demo');
         self::assertStringContainsString('Versandt', $text, 'an order status');
         self::assertStringContainsString('Erweiterte Filter', $text, 'a text of Vivace');
-        self::assertMatchesRegularExpression('/CHF[\s\x{a0}]4\x{2019}820\.00/u', $text, 'an amount, with the Swiss thousands separator');
+        // the separator is ICU's: U+2019 in older versions of its data, the apostrophe in newer ones
+        $separator = (new \NumberFormatter('de_CH', \NumberFormatter::CURRENCY))->getSymbol(\NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL);
+        self::assertMatchesRegularExpression('/CHF[\s\x{a0}]4' . preg_quote($separator, '/') . '820\.00/u', $text, 'an amount, with the Swiss thousands separator');
         self::assertMatchesRegularExpression('/\d{1,2}\. \w+\.? 20\d\d, \d\d:\d\d/u', $text, 'a date');
     }
 
