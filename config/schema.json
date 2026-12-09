@@ -10059,7 +10059,7 @@
                         "$ref": "#/$defs/types/boolean",
                         "default": false,
                         "deprecated": true,
-                        "description": "Deprecated since vivace-project/block-bundle 5.0: The \"http_cache\" option is deprecated and not doing anything anymore since vivace-project/block-bundle 5.0. It will be removed in 6.0."
+                        "description": "Deprecated since vivace-project/block-bundle 5.0: The \"http_cache\" option is deprecated and not doing anything anymore since vivace-project/block-bundle 1.0. It will be removed in 2.0."
                     },
                     "templates": {
                         "$ref": "#/$defs/types/object_null",

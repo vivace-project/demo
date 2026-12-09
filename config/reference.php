@@ -1490,7 +1490,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     default_contexts?: list<scalar|Param|null>,
  *     context_manager?: scalar|Param|null, // Default: "vivace.block.context_manager.default"
- *     http_cache?: bool|Param, // Deprecated: The "http_cache" option is deprecated and not doing anything anymore since vivace-project/block-bundle 5.0. It will be removed in 6.0. // Default: false
+ *     http_cache?: bool|Param, // Deprecated: The "http_cache" option is deprecated and not doing anything anymore since vivace-project/block-bundle 1.0. It will be removed in 2.0. // Default: false
  *     templates?: array{
  *         block_base?: scalar|Param|null, // Default: null
  *         block_container?: scalar|Param|null, // Default: null
