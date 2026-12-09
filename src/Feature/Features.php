@@ -23,6 +23,9 @@ final class Features
     /** The dashboard block "Top products". */
     public const DASHBOARD_TOP_PRODUCTS = 'dashboard_top_products';
 
+    /** Uploading a picture of a product in its form; not a beta, but off where the demo is public. */
+    public const PRODUCT_PICTURE_UPLOAD = 'product_picture_upload';
+
     /**
      * The beta features with their labels, as the user menu lists them.
      */

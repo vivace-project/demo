@@ -12,3 +12,16 @@ vivace_feature_flag:
             enabled: '%env(bool:default:feature_flag_default:key:dashboard_top_products:json:APP_FEATURES)%'
             description: 'Dashboard block "Top products" (beta)'
             roles: ['ROLE_CATALOG']
+
+        # on for everybody, except in the prod environment, where a demo may be public: anybody can log in with the
+        # users of the README, and an upload would put any file on the demo's domain
+        product_picture_upload:
+            enabled: '%env(bool:default:product_picture_upload_default:key:product_picture_upload:json:APP_FEATURES)%'
+            description: 'Uploading a picture of a product'
+
+parameters:
+    product_picture_upload_default: true
+
+when@prod:
+    parameters:
+        product_picture_upload_default: false

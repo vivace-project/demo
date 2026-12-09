@@ -73,7 +73,7 @@ final readonly class AppExtension
     #[AsTwigFunction('product_image')]
     public function productImage(Product $product): string
     {
-        return $this->productImage->dataUri($product);
+        return $this->productImage->url($product);
     }
 
     private function format(\DateTimeInterface $date, string $kind): string

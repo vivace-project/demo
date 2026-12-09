@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema.json
+# The pictures of the products (App\Entity\Product::$pictureFile, feature flag product_picture_upload): stored below
+# public/ in the directory of the environment, named by a unique id and the extension of their content, never by the
+# name the browser sends; a new or removed picture deletes the old file.
+vich_uploader:
+    db_driver: orm
+    mappings:
+        product_picture:
+            uri_prefix: '/uploads/%kernel.environment%/products'
+            upload_destination: '%app.uploads_directory%/products'
+            namer: Vich\UploaderBundle\Naming\UniqidNamer
+            delete_on_update: true
+            delete_on_remove: true

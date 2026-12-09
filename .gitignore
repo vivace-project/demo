@@ -14,3 +14,6 @@
 /phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
+
+# the uploaded pictures of the products (config/packages/vich_uploader.yaml)
+/public/uploads/
