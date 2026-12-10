@@ -5,10 +5,11 @@
  *   node bin/screenshots.mjs --website <directory> [only]
  *
  * The README's go to doc/screenshots/: each page at 1440 x 900 as <name>-light.png and <name>-dark.png. The website's
- * go to the given directory (the website's static/images/screens/): each motif in a viewport of 1280 x 720 at the
- * device scale factors 1 and 2, as WebP, <name>.webp and <name>@2x.webp in the light color mode, <name>-dark.webp and
- * <name>-dark@2x.webp in the dark one. Playwright takes screenshots as PNG or JPEG only; Chromium encodes the WebP
- * files (a canvas in a blank page), so they need no other tool.
+ * go to the given directory (the website's static/images/screens/): each motif in a viewport of 1600 x 900, which shows
+ * more of a page than the 1280 x 720 pixels of the website's images, at the device scale factors 0.8 and 1.6, so the
+ * files have the 1280 x 720 and 2560 x 1440 pixels the website expects. They are WebP, <name>.webp and <name>@2x.webp
+ * in the light color mode, <name>-dark.webp and <name>-dark@2x.webp in the dark one. Playwright takes screenshots as
+ * PNG or JPEG only; Chromium encodes the WebP files (a canvas in a blank page), so they need no other tool.
  *
  * "only" limits the run to the files whose name contains it, e.g. "dashboard", "-dark" or "@2x". The demo has no Node
  * dependencies of its own, so Playwright is installed outside of it, globally or in a directory named by NODE_PATH:
@@ -35,15 +36,17 @@ const OUT = WEBSITE ? process.argv[3] : 'doc/screenshots';
 const ONLY = (WEBSITE ? process.argv[4] : process.argv[2]) ?? '';
 const PORT = Number(process.env.PORT ?? 8765);
 const BASE = `http://127.0.0.1:${PORT}`;
-const VIEWPORT = WEBSITE ? { width: 1280, height: 720 } : { width: 1440, height: 900 };
-const SCALES = WEBSITE ? [1, 2] : [1];
+const VIEWPORT = WEBSITE ? { width: 1600, height: 900 } : { width: 1440, height: 900 };
+const SCALES = WEBSITE ? [0.8, 1.6] : [1];
 const MODES = ['light', 'dark'];
-// gives about 40 to 70 KB at scale 1 and 100 to 150 KB at scale 2, like the website's other images
+// gives about 45 to 70 KB at scale 1 and 110 to 170 KB at scale 2, like the website's other images
 const WEBP_QUALITY = 0.9;
 
 // the order of the edit form (#10482) and the one marco keeps locked (#10476); every reset loads the same records
 const ORDER = 1284;
 const LOCKED_ORDER = 1278;
+// the paid order #10480, which the website's motif of the audit log marks as shipped
+const SHIPPED_ORDER = 1282;
 
 const HIDE = '.sf-toolbar, [id^="sfwdt"], .sf-minitoolbar { display: none !important; }';
 
@@ -105,17 +108,37 @@ const filterBusinessOfLast30Days = async (page) => {
     ]);
 };
 
-// the newest orders from #10477 on, with the filter under the column "Number" (the operator "greater or equal", 1 as
-// NumberOperatorType::TYPE_GREATER_EQUAL, comes from the URL; the row of filters shows the value only): a handful of
-// rows, so the list's footer with the batch actions, the download and the pager fits into the website's 720 pixels
-const NEWEST_ORDERS = `/admin/app/order/list?${new URLSearchParams({ 'filter[number][type]': '1', 'filter[number][value]': '10477' })}`;
+// the newest orders from #10471 on, with the filter under the column "Number" (the operator "greater or equal", 1 as
+// NumberOperatorType::TYPE_GREATER_EQUAL, comes from the URL; the row of filters shows the value only): a dozen rows,
+// so the list's footer with the batch actions, the download and the pager fits into the viewport's 900 pixels
+const NEWEST_ORDERS = `/admin/app/order/list?${new URLSearchParams({ 'filter[number][type]': '1', 'filter[number][value]': '10471' })}`;
 
-// [file name, path, options]
+// The paid order marked as shipped in its form, then the newest entry of the audit log: that change, with the state
+// before and after. Only the first run changes the order, the later ones find it shipped.
+const shipAndOpenAuditEntry = async (page) => {
+    const status = page.locator('select[id$="_status"]');
+    if ('shipped' !== await status.inputValue()) {
+        await status.evaluate((select) => select.tomselect.setValue('shipped'));
+        // twenty minutes ago in the date picker's format in English, "Dec 10, 2026, 4:05 PM", to the minute like the
+        // form; from PHP, because the demo's dates are in PHP's time zone, not necessarily in the one of Node
+        const shippedAt = execFileSync('php', ['-r', 'echo date("M j, Y, g:i A", time() - 20 * 60);'], { encoding: 'utf8' });
+        await page.fill('input[id$="_shippedAt"]', shippedAt);
+        await page.fill('input[id$="_trackingNumber"]', '99.00.480512.33816');
+        await page.click('button[name="btn_update_and_edit"]');
+        await page.locator('.alert-success').waitFor();
+    }
+    await page.goto(`${BASE}/admin/audit-log/list`);
+    await page.goto(BASE + await page.locator('table tbody tr').first().locator('a[href$="/show"]').getAttribute('href'));
+};
+
+// [file name, path, options]; a motif with "changes" changes data, so it comes after all the others
 const PAGES = WEBSITE ? [
     ['dashboard', '/admin/dashboard', { action: openMenuGroup('sales') }],
     ['list', NEWEST_ORDERS, { action: hidePanelFilters }],
     ['filters', '/admin/app/order/list', { action: filterBusinessOfLast30Days }],
     ['form', `/admin/app/order/${ORDER}/edit`],
+    ['lock', `/admin/app/order/${LOCKED_ORDER}/edit`, { lockedBy: 'marco' }],
+    ['history', `/admin/app/order/${SHIPPED_ORDER}/edit`, { action: shipAndOpenAuditEntry, changes: true }],
 ] : [
     ['login', '/login', { anonymous: true }],
     ['dashboard', '/admin/dashboard'],
@@ -127,11 +150,11 @@ const PAGES = WEBSITE ? [
 ];
 
 const fileName = (name, mode, scale) => WEBSITE
-    ? `${name}${'dark' === mode ? '-dark' : ''}${2 === scale ? '@2x' : ''}.webp`
+    ? `${name}${'dark' === mode ? '-dark' : ''}${scale > 1 ? '@2x' : ''}.webp`
     : `${name}-${mode}.png`;
 
 async function newContext(browser, mode, scale) {
-    const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: scale, colorScheme: mode, locale: 'en-US' });
+    const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: scale, colorScheme: mode, locale: 'en-US', userAgent });
     // the theme keeps the user's choice in localStorage; an explicit mode shows its icon in the header's toggle
     await context.addInitScript((value) => {
         try {
@@ -213,52 +236,58 @@ mkdirSync(OUT, { recursive: true });
 runConsole('app:demo:reset');
 const server = await serve();
 const browser = await chromium.launch();
+// the audit log records the browser of a change: Chromium's own, without "Headless"
+const probe = await browser.newPage();
+const userAgent = (await probe.evaluate(() => navigator.userAgent)).replace('HeadlessChrome', 'Chrome');
+await probe.close();
 const failures = [];
 
 try {
     const encoder = WEBSITE ? await browser.newPage() : null;
-    for (const mode of MODES) {
-        for (const scale of SCALES) {
-            const files = PAGES.map(([name]) => fileName(name, mode, scale)).filter((file) => file.includes(ONLY));
-            if (0 === files.length) {
+    // the motifs that change data last, in every color mode and scale, so that the others show the data as loaded
+    const runs = [false, true].flatMap((changes) => MODES.flatMap((mode) => SCALES.map((scale) => ({ changes, mode, scale }))));
+    for (const { changes, mode, scale } of runs) {
+        const files = PAGES.filter(([, , options = {}]) => changes === Boolean(options.changes))
+            .map(([name]) => fileName(name, mode, scale))
+            .filter((file) => file.includes(ONLY));
+        if (0 === files.length) {
+            continue;
+        }
+        const anonymous = await newContext(browser, mode, scale);
+        const anna = await newContext(browser, mode, scale);
+        await logIn(anna, 'anna');
+
+        for (const [name, path, { anonymous: isAnonymous = false, action = null, lockedBy = null } = {}] of PAGES) {
+            const file = fileName(name, mode, scale);
+            if (!files.includes(file)) {
                 continue;
             }
-            const anonymous = await newContext(browser, mode, scale);
-            const anna = await newContext(browser, mode, scale);
-            await logIn(anna, 'anna');
-
-            for (const [name, path, { anonymous: isAnonymous = false, action = null, lockedBy = null } = {}] of PAGES) {
-                const file = fileName(name, mode, scale);
-                if (!files.includes(file)) {
-                    continue;
+            let other = null;
+            try {
+                if (lockedBy) {
+                    other = await newContext(browser, mode, scale);
+                    await logIn(other, lockedBy);
+                    const holder = await other.newPage();
+                    await holder.goto(BASE + path);
+                    await settle(holder);
                 }
-                let other = null;
-                try {
-                    if (lockedBy) {
-                        other = await newContext(browser, mode, scale);
-                        await logIn(other, lockedBy);
-                        const holder = await other.newPage();
-                        await holder.goto(BASE + path);
-                        await settle(holder);
-                    }
-                    const page = await (isAnonymous ? anonymous : anna).newPage();
-                    await page.goto(BASE + path);
+                const page = await (isAnonymous ? anonymous : anna).newPage();
+                await page.goto(BASE + path);
+                await settle(page);
+                if (action) {
+                    await action(page);
                     await settle(page);
-                    if (action) {
-                        await action(page);
-                        await settle(page);
-                    }
-                    await shoot(page, file, encoder);
-                    await page.close();
-                } catch (error) {
-                    failures.push(`${file}: ${error.message.split('\n')[0]}`);
-                } finally {
-                    await other?.close();
                 }
+                await shoot(page, file, encoder);
+                await page.close();
+            } catch (error) {
+                failures.push(`${file}: ${error.message.split('\n')[0]}`);
+            } finally {
+                await other?.close();
             }
-            await anonymous.close();
-            await anna.close();
         }
+        await anonymous.close();
+        await anna.close();
     }
 } finally {
     await browser.close();

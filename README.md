@@ -73,7 +73,8 @@ data before and after:
 | `sales-report` | The beta sales report in the nested menu Sales › Reports |
 
 `node bin/screenshots.mjs --website <directory>` takes the screens of the Vivace website in the same way (dashboard,
-order list, filters, order form) at 1280 x 720 pixels, at the scales 1 and 2 and as WebP, for its
+order list, filters, order form, the order Marco edits and the entry of the audit log for an order that Anna marks as
+shipped) in a viewport of 1600 x 900, as WebP at the website's 1280 x 720 pixels and twice that, for its
 `static/images/screens/`.
 
 ## A tour of the demo
