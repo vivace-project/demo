@@ -63,7 +63,7 @@
     },
     "require-dev": {
         "phpstan/phpstan": "^2.4",
-        "phpstan/phpstan-doctrine": "^2.1.7",
+        "phpstan/phpstan-doctrine": "^2.1.9",
         "phpunit/phpunit": "^12.5 || ^13.5.2",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
