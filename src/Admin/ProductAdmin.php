@@ -13,6 +13,7 @@ namespace App\Admin;
 
 use App\Entity\OrderItem;
 use App\Entity\Product;
+use App\Feature\Features;
 use App\Service\ProductImage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -21,6 +22,7 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatableInterface;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 use Vivace\AdminBundle\Admin\AbstractAdmin;
 use Vivace\AdminBundle\Datagrid\DatagridInterface;
 use Vivace\AdminBundle\Datagrid\DatagridMapper;
@@ -40,12 +42,14 @@ use Vivace\AdminORMBundle\Filter\BooleanFilter;
 use Vivace\AdminORMBundle\Filter\CallbackFilter;
 use Vivace\AdminORMBundle\Filter\ModelFilter;
 use Vivace\AdminORMBundle\Filter\NumberFilter;
+use Vivace\FeatureFlagBundle\FeatureFlagManagerInterface;
 use Vivace\Form\Type\BooleanType;
 
 /**
  * The products: a mosaic view with a picture of each product, inline editing of price, stock and "active" in the list,
- * the category in the modal of the list widget (ModelListType), the accessories as a many-to-many autocomplete, and a
- * preview of the product card before saving.
+ * the category in the modal of the list widget (ModelListType), the accessories as a many-to-many autocomplete, the
+ * upload of a picture while the feature flag product_picture_upload is on, and a preview of the product card before
+ * saving.
  *
  * @extends AbstractAdmin<Product>
  */
@@ -56,6 +60,7 @@ final class ProductAdmin extends AbstractAdmin implements GuardsDeletion
 
     public function __construct(
         private readonly ProductImage $images,
+        private readonly FeatureFlagManagerInterface $features,
         private readonly EntityManagerInterface $entityManager,
     ) {
         parent::__construct();
@@ -101,7 +106,7 @@ final class ProductAdmin extends AbstractAdmin implements GuardsDeletion
         return new Metadata(
             (string) $object,
             \sprintf('%s - CHF %s - %d in stock', $object->getCategory()?->getName(), $object->getPrice(), $object->getStock()),
-            $this->images->dataUri($object),
+            $this->images->url($object),
         );
     }
 
@@ -193,7 +198,24 @@ final class ProductAdmin extends AbstractAdmin implements GuardsDeletion
                     ->add('stock', IntegerType::class, ['help' => \sprintf('Below %d the list marks the product.', Product::LOW_STOCK)])
                     ->add('active', null, ['help' => 'Inactive products cannot be ordered.'])
                 ->end()
-            ->end()
+            ->end();
+        // without the flag, the form has no file field: nothing that a request sends is stored
+        if ($this->features->isEnabled(Features::PRODUCT_PICTURE_UPLOAD)) {
+            $form
+                ->tab('Picture')
+                    ->with('Picture')
+                        ->add('pictureFile', VichImageType::class, [
+                            'label'        => false,
+                            'required'     => false,
+                            'download_uri' => false,
+                            'asset_helper' => true,
+                            'delete_label' => 'Remove the picture',
+                            'help'         => 'JPEG, PNG or WebP, at most 2 MB and 4000 pixels wide and high. Without a picture, the demo draws one.',
+                        ])
+                    ->end()
+                ->end();
+        }
+        $form
             ->tab('Accessories')
                 ->with('Accessories')
                     ->add('accessories', ModelAutocompleteType::class, [

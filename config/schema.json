@@ -8297,6 +8297,231 @@
                     "auto_mapping": []
                 }
             },
+            "vich_uploader": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "default_filename_attribute_suffix": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "_name"
+                    },
+                    "db_driver": {
+                        "$ref": "#/$defs/types/scalar"
+                    },
+                    "storage": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "file_system"
+                    },
+                    "use_flysystem_to_resolve_uri": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "twig": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": true,
+                        "description": "twig requires templating"
+                    },
+                    "form": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": true
+                    },
+                    "metadata": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "cache": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "file"
+                            },
+                            "type": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "attribute"
+                            },
+                            "file_cache": {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "dir": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "%kernel.cache_dir%/vich_uploader"
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "default": {
+                                    "dir": "%kernel.cache_dir%/vich_uploader"
+                                }
+                            },
+                            "auto_detection": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "directories": {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/object_null",
+                                    "properties": {
+                                        "path": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "namespace_prefix": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": ""
+                                        }
+                                    },
+                                    "required": [
+                                        "path"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "patternProperties": {
+                            "^directory$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/object_null",
+                                        "properties": {
+                                            "path": {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            "namespace_prefix": {
+                                                "$ref": "#/$defs/types/scalar",
+                                                "default": ""
+                                            }
+                                        },
+                                        "required": [
+                                            "path"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/object_null",
+                                            "properties": {
+                                                "path": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "namespace_prefix": {
+                                                    "$ref": "#/$defs/types/scalar",
+                                                    "default": ""
+                                                }
+                                            },
+                                            "required": [
+                                                "path"
+                                            ],
+                                            "additionalProperties": false
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "cache": "file",
+                            "type": "attribute",
+                            "file_cache": {
+                                "dir": "%kernel.cache_dir%/vich_uploader"
+                            },
+                            "auto_detection": true,
+                            "directories": []
+                        }
+                    },
+                    "mappings": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null",
+                            "properties": {
+                                "uri_prefix": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": "/uploads"
+                                },
+                                "upload_destination": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null
+                                },
+                                "namer": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/object_null",
+                                            "properties": {
+                                                "service": {
+                                                    "$ref": "#/$defs/types/scalar",
+                                                    "default": null
+                                                },
+                                                "options": {
+                                                    "$ref": "#/$defs/types/variable",
+                                                    "default": null
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": [
+                                                "string"
+                                            ]
+                                        }
+                                    ],
+                                    "default": {
+                                        "service": null,
+                                        "options": null
+                                    }
+                                },
+                                "directory_namer": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/types/object_null",
+                                            "properties": {
+                                                "service": {
+                                                    "$ref": "#/$defs/types/scalar",
+                                                    "default": null
+                                                },
+                                                "options": {
+                                                    "$ref": "#/$defs/types/variable",
+                                                    "default": null
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        },
+                                        {
+                                            "type": [
+                                                "string"
+                                            ]
+                                        }
+                                    ],
+                                    "default": {
+                                        "service": null,
+                                        "options": null
+                                    }
+                                },
+                                "delete_on_remove": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": true
+                                },
+                                "erase_fields": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": true
+                                },
+                                "delete_on_update": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": true
+                                },
+                                "inject_on_load": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": false
+                                },
+                                "namer_keep_extension": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": false
+                                },
+                                "db_driver": {
+                                    "$ref": "#/$defs/types/scalar",
+                                    "default": null
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
             "vivace_admin": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -10734,6 +10959,9 @@
         "validation": {
             "$ref": "#/$defs/nodes/validation"
         },
+        "vich_uploader": {
+            "$ref": "#/$defs/nodes/vich_uploader"
+        },
         "vivace_admin": {
             "$ref": "#/$defs/nodes/vivace_admin"
         },
@@ -10823,6 +11051,9 @@
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
+                },
+                "vich_uploader": {
+                    "$ref": "#/$defs/nodes/vich_uploader"
                 },
                 "vivace_admin": {
                     "$ref": "#/$defs/nodes/vivace_admin"
@@ -10917,6 +11148,9 @@
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
                 },
+                "vich_uploader": {
+                    "$ref": "#/$defs/nodes/vich_uploader"
+                },
                 "vivace_admin": {
                     "$ref": "#/$defs/nodes/vivace_admin"
                 },
@@ -11008,6 +11242,9 @@
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
+                },
+                "vich_uploader": {
+                    "$ref": "#/$defs/nodes/vich_uploader"
                 },
                 "vivace_admin": {
                     "$ref": "#/$defs/nodes/vivace_admin"

@@ -254,6 +254,9 @@
     "twig/extra-bundle": {
         "version": "v3.31.0"
     },
+    "vich/uploader-bundle": {
+        "version": "v3.0.0"
+    },
     "vivace-project/admin-bundle": {
         "version": "v1.0.0"
     },

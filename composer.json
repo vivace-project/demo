@@ -48,6 +48,7 @@
         "symfony/yaml": "8.2.*",
         "twig/extra-bundle": "^3.31",
         "twig/intl-extra": "^3.31",
+        "vich/uploader-bundle": "^3.0",
         "vivace-project/admin-bundle": "^1.0",
         "vivace-project/admin-lock-bundle": "^1.0",
         "vivace-project/admin-orm-bundle": "^1.0",

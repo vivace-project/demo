@@ -12,13 +12,27 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\Product;
+use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 
 /**
- * The picture of a product: the demo has no photos, so it draws one, in the color of the product's category, with
- * the initials of the name and the SKU. As a data URI it needs no route and no file.
+ * The picture of a product: the uploaded one, or else one the demo draws, in the color of the product's category,
+ * with the initials of the name and the SKU. As a data URI, a drawn picture needs no route and no file.
  */
 final class ProductImage
 {
+    public function __construct(
+        private readonly UploaderHelper $uploads,
+    ) {
+    }
+
+    /**
+     * The URL of the uploaded picture, or the drawn one as a data URI.
+     */
+    public function url(Product $product): string
+    {
+        return $this->uploads->asset($product, 'pictureFile') ?? $this->dataUri($product);
+    }
+
     public function dataUri(Product $product): string
     {
         return 'data:image/svg+xml;base64,' . base64_encode($this->svg($product));

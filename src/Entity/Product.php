@@ -17,11 +17,15 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Attribute as Vich;
+use Vivace\AuditBundle\Attribute\AuditIgnore;
 use Vivace\AuditBundle\Model\AuditInterface;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[UniqueEntity('sku')]
+#[Vich\Uploadable]
 class Product implements AuditInterface
 {
     public const UNITS = ['Piece' => 'pc', 'Set' => 'set', 'Box' => 'box', 'Bag' => 'bag', 'Pair' => 'pair', 'Roll' => 'roll'];
@@ -67,6 +71,26 @@ class Product implements AuditInterface
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
+
+    /**
+     * An uploaded picture (feature flag product_picture_upload, config/packages/vich_uploader.yaml); without one, the
+     * demo draws a picture (App\Service\ProductImage). Only images that are what their extension says: Vich names the
+     * file by its content.
+     */
+    #[Vich\UploadableField(mapping: 'product_picture', fileNameProperty: 'pictureName')]
+    #[Assert\Image(maxSize: '2M', extensions: ['jpg', 'jpeg', 'png', 'webp'], maxWidth: 4000, maxHeight: 4000, detectCorrupted: true)]
+    private ?File $pictureFile = null;
+
+    #[ORM\Column(length: 64, nullable: true)]
+    private ?string $pictureName = null;
+
+    /**
+     * Changes with every new picture: the file itself is no column, and without a changed column Doctrine would not
+     * save the product, so Vich would not store the file.
+     */
+    #[ORM\Column(nullable: true)]
+    #[AuditIgnore]
+    private ?\DateTimeImmutable $pictureUpdatedAt = null;
 
     /**
      * Products a salesperson offers with this one (the battery for the drill).
@@ -182,6 +206,34 @@ class Product implements AuditInterface
     public function setDescription(?string $description): void
     {
         $this->description = $description;
+    }
+
+    public function getPictureFile(): ?File
+    {
+        return $this->pictureFile;
+    }
+
+    public function setPictureFile(?File $pictureFile): void
+    {
+        $this->pictureFile = $pictureFile;
+        if (null !== $pictureFile) {
+            $this->pictureUpdatedAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getPictureName(): ?string
+    {
+        return $this->pictureName;
+    }
+
+    public function setPictureName(?string $pictureName): void
+    {
+        $this->pictureName = $pictureName;
+    }
+
+    public function getPictureUpdatedAt(): ?\DateTimeImmutable
+    {
+        return $this->pictureUpdatedAt;
     }
 
     /**

@@ -153,8 +153,12 @@ Log in as `anna` (password `demo`), the administrator; she sees everything.
 
 ### Catalog › Products and Categories
 
-- **Mosaic view:** the products as cards with a picture (switch between list and mosaic above the list). The demo has
-  no photos; it draws a picture in the color of the product's category.
+- **Mosaic view:** the products as cards with a picture (switch between list and mosaic above the list). A product
+  without an uploaded picture gets one drawn in the color of its category.
+- **Picture upload** in the tab "Picture" of the form ([VichUploaderBundle](https://github.com/dustin10/VichUploaderBundle)):
+  JPEG, PNG or WebP up to 2 MB, replaced by a new one or removed with the checkbox there. The file is stored under a
+  name of its own in `public/uploads/<environment>/products/`; a file whose content is no such image is refused. The
+  feature flag `product_picture_upload` switches it off (see "Switching feature flags").
 - **Inline editing** of price, stock and "active"; a stock below 10 is marked, and the filter "Low stock" finds them.
 - **The category** is chosen in a modal of the category list (`ModelListType`), the **accessories** with an
   autocomplete of several products (a many-to-many association).
@@ -233,8 +237,8 @@ and open <http://127.0.0.1:8000>. The start page leads to the login.
 
 ## The demo data
 
-`php bin/console app:demo:reset` recreates the database schema (`var/data_dev.db`), loads the demo data and releases
-the record locks; it takes a few seconds. Run it again whenever you want to start over (`-n` skips the question), for
+`php bin/console app:demo:reset` recreates the database schema (`var/data_dev.db`), loads the demo data, removes the
+uploaded pictures and releases the record locks; it takes a few seconds. Run it again whenever you want to start over (`-n` skips the question), for
 example every night on a public demo. The data is the same on every run; its dates count back from the day of
 loading, so the demo always looks current.
 
@@ -284,12 +288,18 @@ The flags are in `config/packages/vivace_feature_flag.yaml`:
 |---|---|---|
 | `sales_report` | The sales report (`Sales › Reports › Sales report`) with its CSV download | The group `pilot` (users marked as "pilot", Anna) |
 | `dashboard_top_products` | The dashboard block "Top products" | The role `ROLE_CATALOG` (Lukas, and Anna through the role hierarchy) |
+| `product_picture_upload` | The upload of product pictures (the tab "Picture" of the product form) | Everybody, except in the prod environment |
 
 To switch a flag on for everybody, set it in `APP_FEATURES` in `.env.local`:
 
 ```dotenv
 APP_FEATURES='{"sales_report":true,"dashboard_top_products":true}'
 ```
+
+The picture upload is off in the prod environment, because a demo there may be public: everybody can log in with the
+users above, and an upload would put any picture on the demo's domain. Without the flag the form has no file field, and
+a file that a request sends anyway is not stored. To allow uploads in prod, name the flag in `APP_FEATURES`
+(`{"product_picture_upload":true}`); to switch them off in dev, set it to `false`.
 
 To give a single user the sales report, tick "Pilot" for the user in `System › Users`. A flag that is off answers with
 404: the report page through the controller attribute `#[FeatureEnabled]` (`src/Controller/SalesReportController.php`),
@@ -326,6 +336,7 @@ exception pages, and no web profiler. Remove `APP_ENV=prod` from `.env.local` to
 | `config/packages/vivace_adminlte_theme.yaml` | Skin, colors, logo and filters of the theme |
 | `config/packages/vivace_admin_orm.yaml` | The demo's templates for dates and amounts in every list and show page |
 | `config/packages/vivace_audit.yaml` | The audit trail; the audited entities implement `AuditInterface` (`src/Entity/`) |
+| `config/packages/vich_uploader.yaml` | Where the uploaded product pictures go and how they are named |
 | `src/Admin/` | The admins; `CustomerOrderAdmin` is the child admin, `SentenceCaseLabelStrategy` makes the labels |
 | `src/Controller/Admin/` | Custom actions (mark as paid, delivery note), batch actions, the guard against deleting referenced records |
 | `src/Block/` | The dashboard blocks of the demo: revenue, orders per week, top products |

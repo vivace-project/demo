@@ -29,6 +29,7 @@ return [
     Vivace\AdminLockBundle\VivaceAdminLockBundle::class          => ['all' => true],
     Vivace\AuditBundle\VivaceAuditBundle::class                  => ['all' => true],
     Vivace\FeatureFlagBundle\VivaceFeatureFlagBundle::class      => ['all' => true],
+    Vich\UploaderBundle\VichUploaderBundle::class                => ['all' => true],
     Symfony\Bundle\DebugBundle\DebugBundle::class                => ['dev' => true],
     Symfony\Bundle\WebProfilerBundle\WebProfilerBundle::class    => ['dev' => true, 'test' => true],
 ];
