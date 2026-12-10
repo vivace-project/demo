@@ -1,0 +1,17 @@
+# what the image does not need, and what it makes itself (vendor/, var/, public/bundles/)
+.git
+.github
+.claude
+AGENTS.md
+CLAUDE.md
+.env.local
+.env.*.local
+.phpunit.cache
+compose.yaml
+Dockerfile
+doc
+phpunit.dist.xml
+public/bundles
+tests
+var
+vendor

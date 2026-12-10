@@ -326,6 +326,31 @@ php bin/console app:demo:reset -n
 The prod environment has its own database (`var/data_prod.db`), the theme's error pages instead of Symfony's
 exception pages, and no web profiler. Remove `APP_ENV=prod` from `.env.local` to go back to the dev environment.
 
+## Running the demo with Docker
+
+The `Dockerfile` builds the demo into one image with [FrankenPHP](https://frankenphp.dev), PHP in the web server
+Caddy. On a server or a VM with Docker, whose domain points to it and whose ports 80 and 443 are open:
+
+```bash
+git clone https://github.com/vivace-project/demo.git vivace-demo
+cd vivace-demo
+SERVER_NAME=demo.example.org docker compose up -d --build
+```
+
+FrankenPHP gets the certificate for the domain from Let's Encrypt and keeps it in the volume `caddy_data`. The
+container runs the prod environment and loads the demo data when it starts and again every two hours
+(`DEMO_RESET_INTERVAL` in seconds, `0` for never), so what visitors change goes away again; the database, the sessions
+and the record locks live only in the container. Everybody can log in with the users above, and in a public demo they
+see each other's changes until the next reset. Without `APP_SECRET`, the container makes a random one.
+
+To try the image on a machine without a domain, with plain HTTP:
+
+```bash
+SERVER_NAME=:80 docker compose up --build
+```
+
+and open <http://localhost>.
+
 ## Where things are
 
 | Place | Content |
