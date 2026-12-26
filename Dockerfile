@@ -5,7 +5,7 @@
 
 FROM composer/composer:2-bin@sha256:2990de2e55e336422625cdac47b76dcf66a19e5b624d9c8b2f2c30a016242a58 AS composer
 
-FROM dunglas/frankenphp:1.14.1-php8.4-trixie@sha256:0cc79768c49b8e9a7696cdc7acce50357bb9f8b97bf75bdeedebf9b740b2a39a
+FROM dunglas/frankenphp:1.14.1-php8.4-trixie@sha256:055ee96d7d3dc72e7017bdb0e538bb8f979420e166343528b11af6c53183dd2f
 
 ENV APP_ENV=prod \
     APP_DEBUG=0 \
