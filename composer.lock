@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "103501a588f3bbc069e70dad64bcce01",
+    "content-hash": "ae5d87dce9729778043690cb69aecd91",
     "packages": [
         {
             "name": "composer/pcre",
@@ -8123,16 +8123,16 @@
         },
         {
             "name": "vivace-project/adminlte-theme-bundle",
-            "version": "v1.1.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vivace-project/adminlte-theme-bundle.git",
-                "reference": "10dcc117f4dec159999b9f49c5da1f5a84bd499c"
+                "reference": "0f074652003b97771c757186138cafa0ef1e8f70"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vivace-project/adminlte-theme-bundle/zipball/10dcc117f4dec159999b9f49c5da1f5a84bd499c",
-                "reference": "10dcc117f4dec159999b9f49c5da1f5a84bd499c",
+                "url": "https://api.github.com/repos/vivace-project/adminlte-theme-bundle/zipball/0f074652003b97771c757186138cafa0ef1e8f70",
+                "reference": "0f074652003b97771c757186138cafa0ef1e8f70",
                 "shasum": ""
             },
             "require": {
@@ -8205,21 +8205,21 @@
                 "security": "https://github.com/vivace-project/adminlte-theme-bundle/security/policy",
                 "source": "https://github.com/vivace-project/adminlte-theme-bundle"
             },
-            "time": "2026-12-29T11:15:36+00:00",
-            "published-time": "2026-12-29T11:19:42+00:00"
+            "time": "2026-12-29T13:03:08+00:00",
+            "published-time": "2026-12-29T13:05:44+00:00"
         },
         {
             "name": "vivace-project/audit-bundle",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vivace-project/audit-bundle.git",
-                "reference": "0a94f8f73ac1d6475b6563c31b225579c4d478e4"
+                "reference": "53f253a09b27285239006fd1d5abf8f6c51c67b3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vivace-project/audit-bundle/zipball/0a94f8f73ac1d6475b6563c31b225579c4d478e4",
-                "reference": "0a94f8f73ac1d6475b6563c31b225579c4d478e4",
+                "url": "https://api.github.com/repos/vivace-project/audit-bundle/zipball/53f253a09b27285239006fd1d5abf8f6c51c67b3",
+                "reference": "53f253a09b27285239006fd1d5abf8f6c51c67b3",
                 "shasum": ""
             },
             "require": {
@@ -8289,7 +8289,8 @@
                 "security": "https://github.com/vivace-project/audit-bundle/security/policy",
                 "source": "https://github.com/vivace-project/audit-bundle"
             },
-            "time": "2026-12-07T11:04:17+00:00"
+            "time": "2026-12-29T13:00:43+00:00",
+            "published-time": "2026-12-29T13:01:37+00:00"
         },
         {
             "name": "vivace-project/block-bundle",
