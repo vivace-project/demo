@@ -1,27 +1,32 @@
-# Feature flags of the demo (App\Feature\Features has their names). Each one is on for everybody when APP_FEATURES says
-# so (.env), and in addition for the users, roles or groups listed here; App\Feature\FeatureContextProvider puts the
-# users marked as "pilot" into the group "pilot".
+# Feature flags of the demo (App\Feature\Features has their names). "enabled" is the default, which APP_FEATURES (.env)
+# switches on or off for everybody; the users, roles or groups listed here get a feature in addition, also while it is
+# off. App\Feature\FeatureContextProvider puts the users marked as "pilot" into the group "pilot".
 vivace_feature_flag:
+    # a JSON object of feature names and booleans; a feature it does not name keeps "enabled" below
+    json_env: APP_FEATURES
+
     features:
         sales_report:
-            enabled: '%env(bool:default:feature_flag_default:key:sales_report:json:APP_FEATURES)%'
+            enabled: false
             description: 'Sales report: revenue per month, top customers, CSV download (beta)'
             groups: ['pilot']
 
         dashboard_top_products:
-            enabled: '%env(bool:default:feature_flag_default:key:dashboard_top_products:json:APP_FEATURES)%'
+            enabled: false
             description: 'Dashboard block "Top products" (beta)'
             roles: ['ROLE_CATALOG']
 
-        # on for everybody, except in the prod environment, where a demo may be public: anybody can log in with the
-        # users of the README, and an upload would put any file on the demo's domain
+        # on for everybody, except in the prod environment (below)
         product_picture_upload:
-            enabled: '%env(bool:default:product_picture_upload_default:key:product_picture_upload:json:APP_FEATURES)%'
+            enabled: true
             description: 'Uploading a picture of a product'
 
-parameters:
-    product_picture_upload_default: true
-
 when@prod:
-    parameters:
-        product_picture_upload_default: false
+    vivace_feature_flag:
+        features:
+            # A demo in prod may be public: anybody can log in with the users of the README, and an upload would put
+            # any file on the demo's domain. A later definition replaces a feature as a whole, so this one repeats the
+            # description.
+            product_picture_upload:
+                enabled: false
+                description: 'Uploading a picture of a product'

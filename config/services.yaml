@@ -5,8 +5,6 @@
 # See also https://symfony.com/doc/current/service_container/import.html
 
 parameters:
-    # a feature flag that APP_FEATURES does not name is off (vivace_feature_flag.yaml)
-    feature_flag_default: false
     # the uploaded pictures of the products, one directory per environment like the databases; app:demo:reset empties it
     app.uploads_directory: '%kernel.project_dir%/public/uploads/%kernel.environment%'
 
