@@ -103,7 +103,7 @@ class OrderAdmin extends AbstractAdmin
 
     public function getExportFormats(): array
     {
-        return ['csv', 'xlsx', 'json'];
+        return ['csv', 'xlsx', 'ods', 'json'];
     }
 
     protected function configureExportFields(): array

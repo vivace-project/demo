@@ -1,4 +1,6 @@
-# The formats of the export button in every list; XLSX needs phpoffice/phpspreadsheet.
+# The formats of the download menu in every list. ODS is offered only because it is listed here. With both
+# phpoffice/phpspreadsheet and openspout/openspout installed, the writers' default engine "auto" keeps XLSX with
+# PhpSpreadsheet and writes ODS with OpenSpout, which keeps only the current row in memory.
 vivace_exporter:
     exporter:
-        default_writers: [csv, xlsx, json]
+        default_writers: [csv, xlsx, ods, json]
