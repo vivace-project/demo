@@ -284,7 +284,7 @@ two minutes (`config/packages/vivace_admin_lock.yaml`). The locks are kept in th
 
 ## Switching feature flags
 
-The flags are in `config/packages/vivace_feature_flag.yaml`:
+The flags are in `config/packages/vivace_feature_flag.yaml`, each with its default in `enabled`:
 
 | Flag | What it switches | On for |
 |---|---|---|
@@ -292,16 +292,23 @@ The flags are in `config/packages/vivace_feature_flag.yaml`:
 | `dashboard_top_products` | The dashboard block "Top products" | The role `ROLE_CATALOG` (Lukas, and Anna through the role hierarchy) |
 | `product_picture_upload` | The upload of product pictures (the tab "Picture" of the product form) | Everybody, except in the prod environment |
 
-To switch a flag on for everybody, set it in `APP_FEATURES` in `.env.local`:
+To switch a flag on or off for everybody, set it in `APP_FEATURES` in `.env.local`, a JSON object of flag names and
+`true` or `false`, which the bundle reads through its option `json_env`:
 
 ```dotenv
 APP_FEATURES='{"sales_report":true,"dashboard_top_products":true}'
 ```
 
+A flag that `APP_FEATURES` does not name keeps its default. The users, roles and groups of a flag keep it while the
+variable switches it off: `{"sales_report":false}` leaves the report to the pilots. A value other than `true` or `false`
+is an error on the pages that check a flag, a name that is no flag is ignored, and `php bin/console debug:feature-flags`
+shows the flags with their values in the environment and warns about such names.
+
 The picture upload is off in the prod environment, because a demo there may be public: everybody can log in with the
-users above, and an upload would put any picture on the demo's domain. Without the flag the form has no file field, and
-a file that a request sends anyway is not stored. To allow uploads in prod, name the flag in `APP_FEATURES`
-(`{"product_picture_upload":true}`); to switch them off in dev, set it to `false`.
+users above, and an upload would put any picture on the demo's domain. The flag is `true` in the configuration and
+`false` below `when@prod`. Without the flag the form has no file field, and a file that a request sends anyway is not
+stored. To allow uploads in prod, name the flag in `APP_FEATURES` (`{"product_picture_upload":true}`); to switch them
+off in dev, set it to `false`.
 
 To give a single user the sales report, tick "Pilot" for the user in `System › Users`. A flag that is off answers with
 404: the report page through the controller attribute `#[FeatureEnabled]` (`src/Controller/SalesReportController.php`),
