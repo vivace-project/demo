@@ -15,7 +15,8 @@ use App\Entity\Category;
 use App\Entity\User;
 
 /**
- * Saving categories and users; a new user can log in with the password the administrator gave.
+ * Saving categories and users; a new user can log in with the password the administrator gave, and the export of the
+ * users leaves out their password hashes.
  */
 final class CatalogAndUserAdminTest extends DemoWebTestCase
 {
@@ -92,5 +93,19 @@ final class CatalogAndUserAdminTest extends DemoWebTestCase
         self::assertInstanceOf(User::class, $user);
         self::assertSame('lukas.brunner@example.org', $user->getEmail());
         self::assertSame($hash, $user->getPassword());
+    }
+
+    public function testTheExportOfTheUsersHasNoPasswords(): void
+    {
+        $hash = $this->user('anna')->getPassword();
+        $this->logIn('anna');
+        $this->client->request('GET', '/admin/app/user/export', ['format' => 'json']);
+
+        $content = (string) $this->client->getInternalResponse()->getContent();
+        $rows    = json_decode($content, true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($rows);
+        self::assertIsArray($rows[0] ?? null);
+        self::assertSame(['Name', 'Username', 'Email', 'Roles', 'Enabled', 'Pilot', 'Last login'], array_keys($rows[0]));
+        self::assertStringNotContainsString($hash, $content);
     }
 }
