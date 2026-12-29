@@ -21,6 +21,12 @@ vivace_feature_flag:
             enabled: true
             description: 'Uploading a picture of a product'
 
+        # the whole invoices admin (#[FeatureEnabled] on App\Admin\InvoiceAdmin), for an installation that does its
+        # invoicing elsewhere: APP_FEATURES='{"invoicing":false}'
+        invoicing:
+            enabled: true
+            description: 'The invoices admin (Sales › Invoices) with "Mark as paid"'
+
 when@prod:
     vivace_feature_flag:
         features:

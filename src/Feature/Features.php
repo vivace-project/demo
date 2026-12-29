@@ -26,6 +26,9 @@ final class Features
     /** Uploading a picture of a product in its form; not a beta, but off where the demo is public. */
     public const PRODUCT_PICTURE_UPLOAD = 'product_picture_upload';
 
+    /** The invoices admin (App\Admin\InvoiceAdmin); not a beta, but a module that an installation may do without. */
+    public const INVOICING = 'invoicing';
+
     /**
      * The beta features with their labels, as the user menu lists them.
      */

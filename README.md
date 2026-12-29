@@ -17,7 +17,7 @@ they work together. It uses:
 | `vivace-project/adminlte-theme-bundle` | The look: AdminLTE 4 with Vivace's colors, filters under the column headers |
 | `vivace-project/admin-lock-bundle` | Locks an order, customer, product or invoice while someone edits it |
 | `vivace-project/audit-bundle` | Records every change of orders, customers and products: their history and the audit log |
-| `vivace-project/feature-flag-bundle` | Two beta features for some users, or for everybody |
+| `vivace-project/feature-flag-bundle` | Two beta features for some users, or for everybody; the invoices admin as a whole |
 | `vivace-project/html-min` | Minifies the HTML of the responses in the prod environment |
 
 - [Screenshots](#screenshots)
@@ -152,6 +152,8 @@ Log in as `anna` (password `demo`), the administrator; she sees everything.
   **batch action** for several invoices.
 - The form chooses the order in **the modal of Vivace's list widget** (`ModelListType`), with date pickers for the
   dates.
+- The feature flag `invoicing` switches off the whole admin, for an installation that does its invoicing elsewhere (see
+  [Switching feature flags](#switching-feature-flags)).
 
 ### Catalog › Products and Categories
 
@@ -291,6 +293,7 @@ The flags are in `config/packages/vivace_feature_flag.yaml`, each with its defau
 | `sales_report` | The sales report (`Sales › Reports › Sales report`) with its CSV download | The group `pilot` (users marked as "pilot", Anna) |
 | `dashboard_top_products` | The dashboard block "Top products" | The role `ROLE_CATALOG` (Lukas, and Anna through the role hierarchy) |
 | `product_picture_upload` | The upload of product pictures (the tab "Picture" of the product form) | Everybody, except in the prod environment |
+| `invoicing` | The whole invoices admin (`Sales › Invoices`), for an installation that does its invoicing elsewhere | Everybody |
 
 To switch a flag on or off for everybody, set it in `APP_FEATURES` in `.env.local`, a JSON object of flag names and
 `true` or `false`, which the bundle reads through its option `json_env`:
@@ -318,6 +321,14 @@ flag manager in PHP; the user menu lists the beta features with `feature_enabled
 (`templates/admin/layout.html.twig`). The group `pilot` comes from the demo's context provider
 (`src/Feature/FeatureContextProvider.php`). A flag does not replace access control: the catalog role does not get the
 sales report even when the flag is on for everybody, because it may not see the orders.
+
+The same attribute on an admin class switches off a whole admin. With `APP_FEATURES='{"invoicing":false}'`, the
+invoices admin (`#[FeatureEnabled]` on `src/Admin/InvoiceAdmin.php`) grants nothing, not even to the administrator, so
+the menu, the list of the admins on the dashboard, the search and the pages of an order leave it out (an order shows no
+link to its invoice), and its pages, "Mark as paid" included, answer 404. The menu entry "Overdue invoices"
+(`src/EventListener/SidebarMenuListener.php`) and the stat box of the same name (`templates/block/stats.html.twig`) ask
+the admin whether the user may see its list, because Vivace's stats block shows its number to everybody. The flag
+closes the admin, not the data: the invoices stay in the database.
 
 ## The prod environment and HTML minification
 
