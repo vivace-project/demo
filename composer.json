@@ -55,7 +55,7 @@
         "vivace-project/admin-lock-bundle": "^1.0",
         "vivace-project/admin-orm-bundle": "^1.1",
         "vivace-project/adminlte-theme-bundle": "^1.1.1",
-        "vivace-project/audit-bundle": "^1.0.1",
+        "vivace-project/audit-bundle": "^1.0.2",
         "vivace-project/block-bundle": "^1.1",
         "vivace-project/exporter": "^1.1",
         "vivace-project/feature-flag-bundle": "^1.1",

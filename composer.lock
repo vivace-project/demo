@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae5d87dce9729778043690cb69aecd91",
+    "content-hash": "5360584595602fb1dd4c9df9f3bef7ed",
     "packages": [
         {
             "name": "composer/pcre",
@@ -8237,16 +8237,16 @@
         },
         {
             "name": "vivace-project/audit-bundle",
-            "version": "v1.0.1",
+            "version": "v1.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vivace-project/audit-bundle.git",
-                "reference": "53f253a09b27285239006fd1d5abf8f6c51c67b3"
+                "reference": "7babfa2a9e4582bcf9385b2007fac66c0d6a03cf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vivace-project/audit-bundle/zipball/53f253a09b27285239006fd1d5abf8f6c51c67b3",
-                "reference": "53f253a09b27285239006fd1d5abf8f6c51c67b3",
+                "url": "https://api.github.com/repos/vivace-project/audit-bundle/zipball/7babfa2a9e4582bcf9385b2007fac66c0d6a03cf",
+                "reference": "7babfa2a9e4582bcf9385b2007fac66c0d6a03cf",
                 "shasum": ""
             },
             "require": {
@@ -8316,8 +8316,8 @@
                 "security": "https://github.com/vivace-project/audit-bundle/security/policy",
                 "source": "https://github.com/vivace-project/audit-bundle"
             },
-            "time": "2026-12-29T13:00:43+00:00",
-            "published-time": "2026-12-29T13:01:37+00:00"
+            "time": "2026-12-29T19:29:12+00:00",
+            "published-time": "2026-12-29T19:31:27+00:00"
         },
         {
             "name": "vivace-project/block-bundle",
