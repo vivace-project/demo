@@ -46,6 +46,22 @@ final class UserAdmin extends AbstractAdmin
         $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
     }
 
+    /**
+     * The fields of the show page: by default, the export would hold every mapped field, the password hashes as well.
+     */
+    protected function configureExportFields(): array
+    {
+        return [
+            'Name'       => 'fullName',
+            'Username'   => 'username',
+            'Email'      => 'email',
+            'Roles'      => 'roleLabels',
+            'Enabled'    => 'enabled',
+            'Pilot'      => 'pilot',
+            'Last login' => 'lastLoginAt',
+        ];
+    }
+
     protected function configureListFields(ListMapper $list): void
     {
         $list
