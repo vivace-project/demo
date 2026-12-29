@@ -52,7 +52,7 @@ final class InvoiceAdminController extends CRUDController
         }
 
         if (!$request->isMethod(Request::METHOD_POST)) {
-            return $this->renderWithExtraParams('admin/invoice/mark_paid.html.twig', [
+            return $this->render('admin/invoice/mark_paid.html.twig', [
                 'object'     => $invoice,
                 'action'     => 'mark_paid',
                 'csrf_token' => $this->getCsrfToken(self::CSRF_INTENTION),
