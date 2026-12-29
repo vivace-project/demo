@@ -129,9 +129,9 @@ Log in as `anna` (password `demo`), the administrator; she sees everything.
   - *Delivery address:* the **delivery address** as an embedded admin form; left empty, it is the customer's address.
 - **The show page** in the groups of the form, with the items, their total and the invoice; its tab menu leads to the
   **delivery note**, a page to print (a custom action of the admin).
-- **History,** a button on the show and the edit page: every version of the order with who saved it and when, a
-  version shown as the order was then, and two versions compared field by field. Customers and products have it as
-  well.
+- **Revisions** (German "Versionen"), a button on the show and the edit page: every version of the order with who
+  saved it and when, a version shown as the order was then, and two versions compared field by field. Customers and
+  products have it as well.
 
 ### Sales › Customers
 
