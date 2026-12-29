@@ -17,6 +17,7 @@ use App\Entity\Invoice;
 use App\Entity\Order;
 use App\Entity\Product;
 use App\Entity\User;
+use PhpOffice\PhpSpreadsheet\Reader\Ods;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\DomCrawler\Crawler;
 
@@ -135,6 +136,7 @@ final class AdminPagesTest extends DemoWebTestCase
         foreach (['order', 'customer', 'invoice', 'product'] as $admin) {
             yield $admin . ' as CSV' => ['/admin/app/' . $admin, 'csv', 'text/csv'];
             yield $admin . ' as XLSX' => ['/admin/app/' . $admin, 'xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+            yield $admin . ' as ODS' => ['/admin/app/' . $admin, 'ods', 'application/vnd.oasis.opendocument.spreadsheet'];
             yield $admin . ' as JSON' => ['/admin/app/' . $admin, 'json', 'application/json'];
         }
     }
@@ -161,6 +163,29 @@ final class AdminPagesTest extends DemoWebTestCase
         self::assertCount(1, $rows);
         self::assertSame('Hofer Bau AG', $rows[0]['Customer']);
         self::assertSame('shipped', $rows[0]['Status']);
+    }
+
+    public function testTheOdsExportIsASpreadsheetWithTheRecordsOfTheFilter(): void
+    {
+        $this->logIn('anna');
+        $this->client->request('GET', '/admin/app/order/export', ['format' => 'ods', 'filter' => ['number' => ['value' => 10482]]]);
+
+        // the reader needs a file; PhpSpreadsheet reads back what OpenSpout wrote
+        $file = (string) tempnam(sys_get_temp_dir(), 'demo-export-');
+        try {
+            file_put_contents($file, (string) $this->client->getInternalResponse()->getContent());
+            $spreadsheet = (new Ods())->load($file);
+        }
+        finally {
+            unlink($file);
+        }
+
+        self::assertSame('OpenSpout', $spreadsheet->getProperties()->getCreator(), 'with both libraries, the engine "auto" writes ODS with OpenSpout');
+        $rows = $spreadsheet->getActiveSheet()->toArray(null, false, false);
+        self::assertCount(2, $rows, 'the header line and the order of the filter');
+        self::assertSame(['Number', 'Customer', 'Customer number', 'Status'], \array_slice($rows[0], 0, 4));
+        self::assertSame([10482, 'Hofer Bau AG', 'C-10061', 'shipped'], \array_slice($rows[1], 0, 4));
+        self::assertIsFloat($rows[1][4], 'the order date is a date cell, not a text');
     }
 
     public function testTheBreadcrumbIsInTheHeaderBar(): void

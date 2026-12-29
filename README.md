@@ -12,7 +12,7 @@ they work together. It uses:
 |---|---|
 | `vivace-project/admin-bundle`, `admin-orm-bundle` | The admin of orders, customers, invoices, products, categories and users |
 | `vivace-project/block-bundle` | The blocks of the dashboard, three of them the demo's own |
-| `vivace-project/exporter` | The export of the lists as CSV, XLSX and JSON |
+| `vivace-project/exporter` | The export of the lists as CSV, XLSX, ODS and JSON |
 | `vivace-project/form-extensions`, `twig-extensions` | Date pickers, collections, flash messages |
 | `vivace-project/adminlte-theme-bundle` | The look: AdminLTE 4 with Vivace's colors, filters under the column headers |
 | `vivace-project/admin-lock-bundle` | Locks an order, customer, product or invoice while someone edits it |
@@ -118,7 +118,8 @@ Log in as `anna` (password `demo`), the administrator; she sees everything.
   a shipping date is refused.
 - **Batch actions:** select orders and choose "Mark as shipped" (only paid orders are shipped, the others are left as
   they are) or "Delete".
-- **Export** of the filtered list as CSV, XLSX or JSON.
+- **Export** of the filtered list as CSV, XLSX, ODS (OpenDocument, for LibreOffice) or JSON. PhpSpreadsheet writes
+  XLSX, OpenSpout ODS, keeping only the current row in memory (`config/packages/vivace_exporter.yaml`).
 - **The form** in two tabs, as in the screenshot:
   - *General,* in two columns. In the wide one the order: the customer (autocomplete), the status (an enum), the order
     date (date and time picker) and the customer's reference; below it the items, an inline table of product
