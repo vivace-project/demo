@@ -15,8 +15,9 @@ use Symfony\Component\DomCrawler\Crawler;
 
 /**
  * The feature flags of the demo: the sales report (controller attribute, route default, menu entry) for the group
- * "pilot", the dashboard block "Top products" for the catalog role, both for everybody through APP_FEATURES, and the
- * beta features in the user menu (feature_enabled() in Twig).
+ * "pilot", the dashboard block "Top products" for the catalog role, both for everybody through APP_FEATURES, the beta
+ * features in the user menu (feature_enabled() in Twig), and the invoices admin, which APP_FEATURES switches off as a
+ * whole (#[FeatureEnabled] on the admin class).
  */
 final class FeatureFlagTest extends DemoWebTestCase
 {
@@ -109,6 +110,62 @@ final class FeatureFlagTest extends DemoWebTestCase
 
         self::assertStringContainsString('Top products, 90 days', $page->text());
         self::assertStringContainsString('Top products on the dashboard', $page->filter('.user-menu')->text());
+    }
+
+    public function testInvoicingIsOnByDefault(): void
+    {
+        $this->logIn('anna');
+        $order   = $this->order(10480);
+        $invoice = $order->getInvoice();
+        self::assertNotNull($invoice);
+
+        $this->client->request('GET', '/admin/app/invoice/list');
+        self::assertResponseIsSuccessful();
+
+        $page = $this->client->request('GET', '/admin/dashboard');
+        self::assertStringContainsString('Invoices', $this->sidebar($page));
+        self::assertStringContainsString('Overdue invoices', $this->sidebar($page), 'the entry in Sales › Reports');
+        self::assertContains('Overdue invoices', $this->statBoxes($page));
+
+        $page = $this->client->request('GET', \sprintf('/admin/app/order/%d/show', $order->getId()));
+        self::assertCount(2, $page->filter(\sprintf('a[href*="/admin/app/invoice/%d/show"]', $invoice->getId())), 'the tab "Invoice" and the field of the order');
+    }
+
+    public function testAppFeaturesSwitchesTheInvoicesAdminOff(): void
+    {
+        $this->setEnv('APP_FEATURES', '{"invoicing":false}');
+        // the administrator, whose role grants everything else
+        $this->logIn('anna');
+        $order   = $this->order(10480);
+        $invoice = $order->getInvoice();
+        self::assertNotNull($invoice);
+
+        foreach (['list', 'export?format=csv', $invoice->getId() . '/show', $invoice->getId() . '/mark-paid'] as $path) {
+            $this->client->request('GET', '/admin/app/invoice/' . $path);
+            self::assertResponseStatusCodeSame(404, $path);
+        }
+
+        $page = $this->client->request('GET', '/admin/dashboard');
+        self::assertResponseIsSuccessful();
+        self::assertStringNotContainsString('Invoices', $this->sidebar($page));
+        self::assertStringNotContainsString('Overdue invoices', $this->sidebar($page));
+        self::assertSame(['Open orders', 'Revenue in CHF, 30 days', 'New customers, 30 days'], $this->statBoxes($page));
+        self::assertStringNotContainsString('Invoices', $page->filter('.app-content')->text(), 'the list of the admins');
+
+        // the pages of an order with an invoice still render, without the links to it
+        foreach (['/admin/app/order/%d/show', '/admin/app/order/%d/edit'] as $path) {
+            $page = $this->client->request('GET', \sprintf($path, $order->getId()));
+            self::assertResponseIsSuccessful();
+            self::assertCount(0, $page->filter('a[href*="/admin/app/invoice/"]'), $path);
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function statBoxes(Crawler $page): array
+    {
+        return $page->filter('.small-box')->each(static fn (Crawler $box): string => trim($box->filter('.inner p')->text()));
     }
 
     private function sidebar(Crawler $page): string

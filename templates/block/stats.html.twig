@@ -1,0 +1,12 @@
+{#
+    Vivace's stats block for an admin that a feature flag may switch off (the invoices, flag "invoicing"): the box only
+    while the user may open the list it counts and links to. Vivace's block shows its number to everybody who sees the
+    dashboard, and the "roles" of a dashboard block cannot name a feature flag.
+#}
+{% extends '@VivaceAdmin/Block/block_stats.html.twig' %}
+
+{% block block %}
+    {%- if admin.hasAccess('list') -%}
+        {{ parent() }}
+    {%- endif -%}
+{% endblock %}

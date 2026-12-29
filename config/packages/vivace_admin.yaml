@@ -86,6 +86,7 @@ vivace_admin:
                   color: paid
                   filters:
                       new: { value: 30 }
+            # the feature flag "invoicing" may switch the invoices admin off, and with it this box (its template)
             - type: vivace.admin.block.stats
               roles: [ROLE_SALES, ROLE_ACCOUNTING]
               position: top
@@ -97,6 +98,7 @@ vivace_admin:
                   color: pending
                   filters:
                       overdue: { value: 1 }
+                  template: block/stats.html.twig
 
             - type: App\Block\OrdersPerWeekBlockService
               roles: [ROLE_SALES, ROLE_ACCOUNTING]

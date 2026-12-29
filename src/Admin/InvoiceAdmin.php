@@ -13,6 +13,7 @@ namespace App\Admin;
 
 use App\Entity\Invoice;
 use App\Enum\InvoiceStatus;
+use App\Feature\Features;
 use App\Repository\InvoiceRepository;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
@@ -36,6 +37,7 @@ use Vivace\AdminORMBundle\Filter\ChoiceFilter;
 use Vivace\AdminORMBundle\Filter\DateRangeFilter;
 use Vivace\AdminORMBundle\Filter\ModelFilter;
 use Vivace\AdminORMBundle\Filter\NumberFilter;
+use Vivace\FeatureFlagBundle\Attribute\FeatureEnabled;
 use Vivace\Form\Type\BooleanType;
 use Vivace\Form\Type\DatePickerType;
 use Vivace\Form\Type\DateRangePickerType;
@@ -44,8 +46,13 @@ use Vivace\Form\Type\DateRangePickerType;
  * The invoices of the paid and shipped orders, with the custom action "Mark as paid" (InvoiceAdminController, refused
  * while someone edits the invoice) and the batch action of the same name.
  *
+ * The feature flag "invoicing" switches the whole admin off for an installation that does its invoicing elsewhere: the
+ * admin then grants nothing, so the menu, the dashboard, the search and the links of other admins leave it out, and its
+ * routes, the custom action included, answer 404.
+ *
  * @extends AbstractAdmin<Invoice>
  */
+#[FeatureEnabled(name: Features::INVOICING)]
 final class InvoiceAdmin extends AbstractAdmin
 {
     public function __construct(
