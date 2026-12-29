@@ -159,7 +159,6 @@ final class CustomerAdmin extends AbstractAdmin implements GuardsDeletion
             ->add('name', CallbackFilter::class, [
                 FilterPosition::OPTION => FilterPosition::Column,
                 'callback'             => $this->filterName(...),
-                'global_search'        => true,
             ])
             ->add('type', ChoiceFilter::class, [
                 FilterPosition::OPTION => FilterPosition::Column,
@@ -177,7 +176,12 @@ final class CustomerAdmin extends AbstractAdmin implements GuardsDeletion
             ])
             ->add('createdAt', DateRangeFilter::class, ['label' => 'Customer since', 'field_type' => DateRangePickerType::class])
             ->add('email')
-            ->add('postalCode');
+            ->add('postalCode')
+            // The global search takes only searchable filters, not a callback filter like "name": it finds a customer by
+            // these, which the filter form leaves out, because "name" covers them there.
+            ->add('companyName', null, ['show_filter' => false])
+            ->add('firstName', null, ['show_filter' => false])
+            ->add('lastName', null, ['show_filter' => false]);
     }
 
     /**

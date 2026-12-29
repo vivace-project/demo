@@ -269,6 +269,22 @@ final class AdminPagesTest extends DemoWebTestCase
     }
 
     /**
+     * The name filter of the customers is a callback filter, which the global search leaves out: it finds a person by
+     * the last name through a searchable filter of its own. "Kälin" is in no e-mail address (sarah.kalin@...).
+     */
+    public function testTheGlobalSearchFindsACustomerByTheLastName(): void
+    {
+        $this->logIn('anna');
+        $customer = $this->entityManager()->getRepository(Customer::class)->findOneBy(['number' => 'C-10001']);
+        self::assertNotNull($customer);
+
+        $page = $this->client->request('GET', '/admin/search', ['q' => 'Kälin']);
+
+        self::assertResponseIsSuccessful();
+        self::assertGreaterThan(0, $page->filter(\sprintf('a[href*="/admin/app/customer/%d/"]', $customer->getId()))->count());
+    }
+
+    /**
      * @param class-string         $class
      * @param array<string, mixed> $criteria
      */
