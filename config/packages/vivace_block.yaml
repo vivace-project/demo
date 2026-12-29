@@ -1,5 +1,7 @@
-# The blocks of the dashboard (vivace_admin.yaml); the block services of the application register themselves
-# (App\Block, tag vivace.block).
+# The context "admin" for the blocks of Vivace's admin on the dashboard (vivace_admin.yaml), whose tags name none; the
+# block services of the application get it from their tag (App\Block, tag vivace.block). Contexts only group the block
+# services, for the choices of a form and for debug:vivace:block --context=admin; the dashboard renders its blocks
+# without them.
 vivace_block:
     blocks:
         vivace.admin.block.admin_list:
