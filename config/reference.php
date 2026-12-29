@@ -246,11 +246,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         domains?: array<scalar|Param|null>,
  *         locales?: list<scalar|Param|null>,
  *     }>,
- *     globals?: array<Param|string|array{ // Default: []
+ *     globals?: array<Param|int|string|array{ // Default: []
  *         value?: mixed,
  *         message?: string|Param,
  *         parameters?: array<scalar|Param|null>,
  *         domain?: string|Param,
+ *         ...<string, mixed>
  *     }>,
  * }
  * @psalm-type TypeInfoConfig = bool|array{
@@ -269,6 +270,121 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type PropertyInfoConfig = bool|array{ // Property info configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
+ * }
+ * @psalm-type HttpClientConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     max_host_connections?: int|Param, // The maximum number of connections to a single host.
+ *     recorder?: bool|array{ // Record HTTP exchanges into HAR files and replay them in tests (see RecorderHttpClient).
+ *         enabled?: bool|Param|null, // Defaults to true when "framework.test" is enabled, to false otherwise. // Resolved at compile time // Default: null
+ *         redactor?: scalar|Param|null, // Service id of a RedactorInterface; when set, "redact" and "redact_except" are ignored. // Resolved at compile time // Default: null
+ *         redact?: list<scalar|Param|null>,
+ *         redact_except?: list<scalar|Param|null>,
+ *     },
+ *     default_options?: array{
+ *         vars?: array<mixed>,
+ *         headers?: array<mixed>,
+ *         max_redirects?: int|Param, // The maximum number of redirects to follow.
+ *         http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
+ *         resolve?: array<scalar|Param|null>,
+ *         proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
+ *         no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
+ *         timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
+ *         max_duration?: float|Param, // The maximum execution time for the request+response as a whole.
+ *         max_connect_duration?: float|Param, // The maximum duration allowed for DNS + TCP + TLS connection; a value lower than or equal to 0 means unlimited.
+ *         bindto?: scalar|Param|null, // A network interface name, IP address, a host name or a UNIX socket to bind to.
+ *         verify_peer?: bool|Param, // Indicates if the peer should be verified in a TLS context.
+ *         verify_host?: bool|Param, // Indicates if the host should exist as a certificate common name.
+ *         cafile?: scalar|Param|null, // A certificate authority file.
+ *         capath?: scalar|Param|null, // A directory that contains multiple certificate authority files.
+ *         local_cert?: scalar|Param|null, // A PEM formatted certificate file.
+ *         local_pk?: scalar|Param|null, // A private key file.
+ *         passphrase?: scalar|Param|null, // The passphrase used to encrypt the "local_pk" file.
+ *         ciphers?: scalar|Param|null, // A list of TLS ciphers separated by colons, commas or spaces (e.g. "RC3-SHA:TLS13-AES-128-GCM-SHA256"...).
+ *         peer_fingerprint?: array{ // Associative array: hashing algorithm => hash(es).
+ *             sha1?: mixed,
+ *             pin-sha256?: mixed,
+ *             md5?: mixed,
+ *         },
+ *         crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
+ *         extra?: array<mixed>,
+ *         rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Resolved at compile time // Default: null
+ *         caching?: bool|array{ // Caching configuration.
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             cache_pool?: string|Param, // The taggable cache pool to use for storing the responses. // Resolved at compile time // Default: "cache.http_client"
+ *             shared?: bool|Param, // Indicates whether the cache is shared (public) or private. // Default: true
+ *             max_ttl?: int|Param, // The maximum TTL (in seconds) allowed for cached responses. // Default: 86400
+ *         },
+ *         retry_failed?: bool|array{
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             base_uris?: Param|string|list<string|Param>,
+ *             retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Resolved at compile time // Default: null
+ *             http_codes?: Param|int|string|array<array{ // Default: []
+ *                 code?: int|Param,
+ *                 methods?: Param|string|list<string|Param>,
+ *             }>,
+ *             max_retries?: int|Param, // Default: 3
+ *             delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *             multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: delay * (multiple ^ retries). // Default: 2
+ *             max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *             jitter?: float|Param, // Randomness in percent (between 0 and 1) to apply to the delay. // Default: 0.1
+ *         },
+ *     },
+ *     mock_response_factory?: scalar|Param|null, // `true` to always return empty 200 responses, or the id of the service to use to generate mock responses - which should be either an invokable or an iterable. // Resolved at compile time
+ *     scoped_clients?: array<Param|string|array{ // Default: []
+ *         scope?: scalar|Param|null, // The regular expression that the request URL must match before adding the other options. When none is provided, the base URI is used instead. The regular expression should end with a "/", for example "https://api\.github\.com/", so that it doesn't match other hosts.
+ *         base_uri?: scalar|Param|null, // The URI to resolve relative URLs, following rules in RFC 3985, section 2.
+ *         auth_basic?: scalar|Param|null, // An HTTP Basic authentication "username:password".
+ *         auth_bearer?: scalar|Param|null, // A token enabling HTTP Bearer authorization.
+ *         auth_ntlm?: scalar|Param|null, // A "username:password" pair to use Microsoft NTLM authentication (requires the cURL extension).
+ *         query?: array<scalar|Param|null>,
+ *         mock_response_factory?: scalar|Param|null, // `true` to always return empty 200 responses, `false` to disable mocking, or the id of the service to use to generate mock responses (invokable or iterable). // Resolved at compile time
+ *         headers?: array<mixed>,
+ *         max_redirects?: int|Param, // The maximum number of redirects to follow.
+ *         http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
+ *         resolve?: array<scalar|Param|null>,
+ *         proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
+ *         no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
+ *         timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
+ *         max_duration?: float|Param, // The maximum execution time for the request+response as a whole.
+ *         max_connect_duration?: float|Param, // The maximum duration allowed for DNS + TCP + TLS connection; a value lower than or equal to 0 means unlimited.
+ *         bindto?: scalar|Param|null, // A network interface name, IP address, a host name or a UNIX socket to bind to.
+ *         verify_peer?: bool|Param, // Indicates if the peer should be verified in a TLS context.
+ *         verify_host?: bool|Param, // Indicates if the host should exist as a certificate common name.
+ *         cafile?: scalar|Param|null, // A certificate authority file.
+ *         capath?: scalar|Param|null, // A directory that contains multiple certificate authority files.
+ *         local_cert?: scalar|Param|null, // A PEM formatted certificate file.
+ *         local_pk?: scalar|Param|null, // A private key file.
+ *         passphrase?: scalar|Param|null, // The passphrase used to encrypt the "local_pk" file.
+ *         ciphers?: scalar|Param|null, // A list of TLS ciphers separated by colons, commas or spaces (e.g. "RC3-SHA:TLS13-AES-128-GCM-SHA256"...).
+ *         peer_fingerprint?: array{ // Associative array: hashing algorithm => hash(es).
+ *             sha1?: mixed,
+ *             pin-sha256?: mixed,
+ *             md5?: mixed,
+ *         },
+ *         crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
+ *         extra?: array<mixed>,
+ *         rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Resolved at compile time // Default: null
+ *         caching?: bool|array{ // Caching configuration.
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             cache_pool?: string|Param, // The taggable cache pool to use for storing the responses. // Resolved at compile time // Default: "cache.http_client"
+ *             shared?: bool|Param, // Indicates whether the cache is shared (public) or private. // Default: true
+ *             max_ttl?: int|Param, // The maximum TTL (in seconds) allowed for cached responses. // Default: 86400
+ *         },
+ *         retry_failed?: bool|array{
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             base_uris?: Param|string|list<string|Param>,
+ *             retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Resolved at compile time // Default: null
+ *             http_codes?: Param|int|string|array<array{ // Default: []
+ *                 code?: int|Param,
+ *                 methods?: Param|string|list<string|Param>,
+ *             }>,
+ *             max_retries?: int|Param, // Default: 3
+ *             delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *             multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: delay * (multiple ^ retries). // Default: 2
+ *             max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *             jitter?: float|Param, // Randomness in percent (between 0 and 1) to apply to the delay. // Default: 0.1
+ *         },
+ *     }>,
  * }
  * @psalm-type FrameworkConfig = array{
  *     secret?: scalar|Param|null, // A secret that must not change. The options that sign data default to it and take a list of secrets to rotate theirs.
@@ -358,7 +474,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     semaphore?: mixed,
  *     messenger?: mixed,
  *     scheduler?: mixed,
- *     http_client?: mixed,
+ *     http_client?: HttpClientConfig,
  *     mailer?: mixed,
  *     notifier?: mixed,
  *     rate_limiter?: mixed,
@@ -1525,32 +1641,40 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type VivaceExporterConfig = array{
  *     exporter?: array{
- *         default_writers?: list<scalar|Param|null>,
+ *         default_writers?: list<"csv"|"json"|"ods"|"xls"|"xlsx"|"xml"|Param>,
  *     },
  *     writers?: array{
  *         csv?: array{
- *             filename?: scalar|Param|null, // path to the output file // Default: "php://output"
+ *             filename?: scalar|Param|null, // Deprecated: The "filename" option of "vivace_exporter.writers.csv.filename" is deprecated and will be removed in 2.0. The exporter service streams the export into the HTTP response, which only works with the default "php://output". A path to a file breaks the exporter service from the second request on. Remove the option. // path to the output file // Default: "php://output"
  *             delimiter?: scalar|Param|null, // delimits csv values // Default: ","
  *             enclosure?: scalar|Param|null, // will be used when a value contains the delimiter // Default: "\""
- *             escape?: scalar|Param|null, // will be used when a value contains the enclosure // Default: "\\"
+ *             escape?: scalar|Param|null, // will be used when a value contains the enclosure, an empty string disables it (RFC 4180) // Default: "\\"
  *             show_headers?: bool|Param, // add column names as the first line // Default: true
  *             with_bom?: bool|Param, // include the byte order mark // Default: false
  *         },
  *         json?: array{
- *             filename?: scalar|Param|null, // path to the output file // Default: "php://output"
+ *             filename?: scalar|Param|null, // Deprecated: The "filename" option of "vivace_exporter.writers.json.filename" is deprecated and will be removed in 2.0. The exporter service streams the export into the HTTP response, which only works with the default "php://output". A path to a file breaks the exporter service from the second request on. Remove the option. // path to the output file // Default: "php://output"
  *         },
  *         xls?: array{
- *             filename?: scalar|Param|null, // path to the output file // Default: "php://output"
+ *             filename?: scalar|Param|null, // Deprecated: The "filename" option of "vivace_exporter.writers.xls.filename" is deprecated and will be removed in 2.0. The exporter service streams the export into the HTTP response, which only works with the default "php://output". A path to a file breaks the exporter service from the second request on. Remove the option. // path to the output file // Default: "php://output"
  *             show_headers?: bool|Param, // add column names as the first line // Default: true
  *         },
  *         xlsx?: array{
- *             filename?: scalar|Param|null, // path to the output file // Default: "php://output"
+ *             engine?: "auto"|"phpspreadsheet"|"openspout"|Param, // the library that writes XLSX: auto, phpspreadsheet or openspout // Default: "auto"
+ *             filename?: scalar|Param|null, // Deprecated: The "filename" option of "vivace_exporter.writers.xlsx.filename" is deprecated and will be removed in 2.0. The exporter service streams the export into the HTTP response, which only works with the default "php://output". A path to a file breaks the exporter service from the second request on. Remove the option. // path to the output file // Default: "php://output"
  *             show_headers?: bool|Param, // add column names as the first line // Default: true
  *             show_filters?: bool|Param, // add filters in the first line // Default: true
+ *             temporary_directory?: scalar|Param|null, // where the OpenSpout writer keeps the files of an export until it is finished, null for the temporary directory of the system // Default: null
+ *         },
+ *         ods?: array{
+ *             engine?: "auto"|"phpspreadsheet"|"openspout"|Param, // the library that writes ODS: auto, phpspreadsheet or openspout // Default: "auto"
+ *             show_headers?: bool|Param, // add column names as the first line // Default: true
+ *             show_filters?: bool|Param, // add filters in the first line // Default: true
+ *             temporary_directory?: scalar|Param|null, // where the OpenSpout writer keeps the files of an export until it is finished, null for the temporary directory of the system // Default: null
  *         },
  *         xml?: array{
- *             filename?: scalar|Param|null, // path to the output file // Default: "php://output"
- *             show_headers?: bool|Param, // add column names as the first line // Default: true
+ *             filename?: scalar|Param|null, // Deprecated: The "filename" option of "vivace_exporter.writers.xml.filename" is deprecated and will be removed in 2.0. The exporter service streams the export into the HTTP response, which only works with the default "php://output". A path to a file breaks the exporter service from the second request on. Remove the option. // path to the output file // Default: "php://output"
+ *             show_headers?: bool|Param, // Deprecated: The "show_headers" option of "vivace_exporter.writers.xml.show_headers" is deprecated and has no effect, the XML writer always uses the column names. Remove it. // has no effect, the XML writer always uses the column names // Default: true
  *             main_element?: scalar|Param|null, // name of the wrapping element // Default: "datas"
  *             child_element?: scalar|Param|null, // name of elements corresponding to rows // Default: "data"
  *         },
@@ -1808,6 +1932,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     ignore_decimal_notation?: bool|Param, // Whether a decimal that only changes its notation ("10.5" to "10.50") is no change. Doctrine compares decimals as strings, and SQLite returns them without trailing zeros, so there saving a form that leaves a decimal alone counts as a change. // Default: false
  * }
  * @psalm-type VivaceFeatureFlagConfig = array{
+ *     json_env?: scalar|Param|null, // Name of an environment variable with a JSON object of feature names and booleans (e.g. APP_FEATURES). A name in it replaces "enabled" of that feature, read when the container creates the manager; missing or empty counts as {}, names that are not configured are ignored. // Default: null
+ *     route_gate?: array{ // The gate of the routes: their defaults "_feature_enabled" and "_feature_disabled" and the route resolvers.
+ *         before_firewall?: bool|Param, // Check the conditions of a route before the firewall (kernel.request, after the router), so a route whose feature is off answers 404 to everybody instead of asking for a login first. A condition "enabled" of a feature with users, roles or groups is checked after the firewall only, with the user; the attributes of controllers as well. // Default: false
+ *     },
  *     features?: list<array{ // Default: []
  *         enabled?: bool|Param, // Enabled for everyone, also anonymous users; a boolean or %env(bool:...)%. When false, the feature is enabled only for the users, roles and groups listed. // Default: false
  *         description?: scalar|Param|null, // Documentation only, not evaluated. // Default: null
@@ -1883,6 +2011,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
  *     property_info?: PropertyInfoConfig,
+ *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
  *     doctrine?: DoctrineConfig,
  *     monolog?: MonologConfig,
@@ -1915,6 +2044,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         doctrine?: DoctrineConfig,
  *         monolog?: MonologConfig,
@@ -1950,6 +2080,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         doctrine?: DoctrineConfig,
  *         monolog?: MonologConfig,
@@ -1983,6 +2114,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         doctrine?: DoctrineConfig,
  *         monolog?: MonologConfig,
